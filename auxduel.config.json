@@ -1,0 +1,9 @@
+{
+  "name": "AuxDuel",
+  "tagline": "The crowd picks the next song — only the winning side pays",
+  "track": "Show Me the Use Case: Fiber Network Product Hackathon",
+  "pitch": "Two songs. Pick one. Back it with a tap. The crowd's favourite plays next, and if your song loses, your money comes straight back.",
+  "fiber_version": "v0.10.1",
+  "network": "CKB Pudge testnet",
+  "default_mode": "sandbox"
+}

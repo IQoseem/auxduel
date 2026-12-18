@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0a10;
+  --color-panel: #15131d;
+  --color-panel2: #1d1a28;
+  --color-line: #2c2838;
+  --color-text: #f4f1fa;
+  --color-muted: #9b94ad;
+  --color-side-a: #ff4d8d;
+  --color-side-b: #36d6ff;
+  --color-gold: #ffd166;
+  --color-mint: #3ef0a6;
+  --color-danger: #ff6b6b;
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, rgb(255 77 141 / 0.12), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 0%, rgb(54 214 255 / 0.1), transparent 60%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.glow-a {
+  box-shadow: 0 0 0 1px rgb(255 77 141 / 0.5), 0 0 40px -8px rgb(255 77 141 / 0.6);
+}
+.glow-b {
+  box-shadow: 0 0 0 1px rgb(54 214 255 / 0.5), 0 0 40px -8px rgb(54 214 255 / 0.6);
+}
+
+@keyframes flip-in {
+  from {
+    transform: perspective(800px) rotateX(-80deg);
+    opacity: 0;
+  }
+  to {
+    transform: perspective(800px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+.flip-in {
+  animation: flip-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pop {
+  animation: pop 0.35s ease-out both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 209 102 / 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgb(255 209 102 / 0);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-in,
+  .pop,
+  .pulse-ring {
+    animation: none;
+  }
+}
