@@ -39,7 +39,8 @@ export interface SideTotals {
 export type PublicOutcome =
   | { kind: "winner"; side: Side; decidedBy: "crowd" | "host"; tieBrokenByHost: boolean }
   | { kind: "tie"; next: "rematch"; rematchRound: number }
-  | { kind: "tie"; next: "host_pick" };
+  | { kind: "tie"; next: "host_pick" }
+  | { kind: "tie"; next: "closed" };
 
 export interface PublicRound {
   number: number;
@@ -50,6 +51,8 @@ export interface PublicRound {
   endsAt: number;
   status: "open" | "resolving" | "resolved" | "tied";
   tieDepth: 0 | 1;
+  /** Fixed when the round started. */
+  winBy: "amount" | "voters";
   rematchOf: number | null;
   totals: { A: SideTotals; B: SideTotals };
   votes: PublicVote[];

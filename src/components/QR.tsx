@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export function QR({ value, size = 220 }: { value: string; size?: number }) {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
-    QRCode.toDataURL(value, { margin: 1, width: size * 2, color: { dark: "#0b0a10", light: "#ffffff" } })
+    QRCode.toDataURL(value, { margin: 1, width: size * 2, color: { dark: "#100e18", light: "#ffffff" } })
       .then(setSrc)
       .catch(() => setSrc(null));
   }, [value, size]);

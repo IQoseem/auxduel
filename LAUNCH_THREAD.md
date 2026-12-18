@@ -10,7 +10,7 @@
 
 We built AuxDuel: two songs. Pick one. Back it with a tap. The crowd's favourite plays next, and if your song loses, your money comes straight back.
 
-Try it in your browser, no install: <hosted-url>
+Try it in your browser, no install: https://auxduel.onrender.com
 
 **2/7**
 How a round works:
@@ -25,7 +25,7 @@ The Fiber part: every vote is a hold invoice on @<fiber-network-handle-if-confir
 The money is locked but nobody has it yet. At t = 0, winning votes are settled to the DJ (`settle_invoice`) and losing votes are cancelled (`cancel_invoice`): 100% back, instantly, no fee.
 
 **4/7**
-[Attach a short clip or GIF: the timer hits zero, one phone flips to "Settled — Your song is playing!" and the other to "Returned — 100% refunded instantly!"]
+[Attach a short clip or GIF: the timer hits zero, one phone flips to "Paid — your song is playing!" and the other to "Returned — 100% back to you, instantly"]
 
 **5/7**
 We tested it with real people: [N] players, [N] rounds, [N] votes, [N] settled, [N] returned, average return time [N] ms.
@@ -39,6 +39,6 @@ Why only payment channels? A room makes dozens of tiny locks and refunds every 3
 **7/7**
 Built for the Nervos "Show Me the Use Case: Fiber Network Product Hackathon" by team AuxDuel (@IQoseem16747).
 
-Demo: <hosted-url> · Video: <video-url> · Code: https://github.com/IQoseem/auxduel
+Demo: https://auxduel.onrender.com · Video: <video-url> · Code: https://github.com/IQoseem/auxduel
 
 [Tag the organisers' public account only after confirming the exact handle.]

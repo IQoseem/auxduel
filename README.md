@@ -5,7 +5,7 @@
 - **Track:** Show Me the Use Case: Fiber Network Product Hackathon
 - **Pitch:** Two songs. Pick one. Back it with a tap. The crowd's favourite plays next, and if your song loses, your money comes straight back.
 
-**Try it:** `<hosted-url>` · **Video:** `<video-url>` · **Repo:** https://github.com/IQoseem/auxduel · **For judges:** [JUDGES.md](JUDGES.md)
+**Try it:** https://auxduel.onrender.com · **Video:** `<video-url>` · **Repo:** https://github.com/IQoseem/auxduel · **For judges:** [JUDGES.md](JUDGES.md)
 
 At most parties one person holds the aux and everyone else complains about it. AuxDuel lets the room decide instead. The DJ puts up two songs, people back the one they want from their phones, and after 30 seconds the side with more behind it wins and that song plays. If you backed the losing song, you get your money back straight away. Only the winning side pays, and that money goes to the DJ.
 
@@ -26,20 +26,22 @@ Screenshots from the production build in Sandbox mode, using the two built-in or
 | Host / DJ screen (laptop or TV) | Guest screens (phone) |
 |---|---|
 | ![Host screen during a round: QR, countdown, tug-of-war bar, live hold invoices](docs/screenshots/host-round.jpg) | <img src="docs/screenshots/guest-locked.jpg" alt="Guest backed Song A: 20 CKB locked" width="260"> |
-| ![Host screen at t = 0: 5 settled, 2 returned, winner playing](docs/screenshots/host-result.jpg) | <img src="docs/screenshots/guest-settled.jpg" alt="Winner: Settled — Your song is playing!" width="260"> <img src="docs/screenshots/guest-returned.jpg" alt="Loser: Returned — 100% refunded instantly!" width="260"> |
+| ![Host screen at t = 0: winners paid, losers returned, winner playing](docs/screenshots/host-result.jpg) | <img src="docs/screenshots/guest-settled.jpg" alt="Winner: Paid — your song is playing!" width="260"> <img src="docs/screenshots/guest-returned.jpg" alt="Loser: Returned — 100% back to you, instantly" width="260"> |
 | ![Fiber Protocol Inspector: batch at t = 0, settle and cancel calls, get_payment read-back](docs/screenshots/inspector.jpg) | <img src="docs/screenshots/verify.jpg" alt="Receipt verifier: sha256(preimage) = payment_hash" width="260"> |
 
-1. **Host creates a room.** The big screen shows a room code, a join QR and a copyable link.
-2. **Host queues two songs** (built-in suggestions, any embeddable YouTube link, or the two built-in original tracks) and starts a 30 s or 60 s round.
-3. **Guests join** by QR or link. No app and no wallet: each guest gets a **500 CKB venue voucher**. They tap **Back this song · 10 CKB** (1–50 CKB, set by the host).
+1. **Host creates a room.** The big screen is a battle stage: Song A and Song B side by side, a big countdown, and a **JOIN THE DUEL** footer with the room code, a join QR and a copyable link.
+2. **Host queues two songs** (built-in suggestions, any embeddable YouTube link, or the two built-in original tracks) and starts a round of 10–120 s (30 s by default). A sound check before the first round confirms the built-in tracks load and play.
+3. **Guests join** by QR or link. No app and no wallet: each guest gets a **500 CKB venue voucher**. They tap **Back · 10 CKB** (1–50 CKB, set by the host).
 4. **Each tap is a Fiber hold invoice.** The host node creates an invoice with only a `payment_hash` (the server keeps the preimage secret), the guest's payer node pays it, and it stops at `Received`: locked, but nobody has the money yet.
-5. **A live tug-of-war bar** shows both sides' totals and voter counts, with a live vote feed (name, side, shortened `payment_hash`, status).
-6. **At t = 0 the larger total wins.** The server settles every winning hold (`settle_invoice`, which reveals the preimage) and cancels every losing hold (`cancel_invoice`, 100% back, no fee), all in parallel, and shows "N settled · M returned in X ms".
-7. **The winning song plays** (YouTube, or the built-in fallback track if the embed is blocked). Each guest sees **"Settled — Your song is playing!"** or **"Returned — 100% refunded instantly!"** with a receipt they can download and verify.
+5. **A live tug-of-war bar** shows each side's share under the round's rule, with CKB backed and backer counts, plus a live vote feed (name, side, shortened `payment_hash`, Locked / Paid / Returned).
+6. **At t = 0 the larger side wins** (by CKB backed, or by number of backers if the host chose that; the rule is fixed when the round starts). The server settles every winning hold (`settle_invoice`, which reveals the preimage) and cancels every losing hold (`cancel_invoice`, 100% back, no fee), all in parallel, and shows "N paid · M returned in X ms".
+7. **The winning song plays** (YouTube, or the built-in fallback track if the embed is blocked). "Now playing" appears only once the browser is really playing, with a Retry button if it can't. Each guest sees **"Paid — your song is playing!"** or **"Returned — 100% back to you, instantly"**, with the amount up front and the hashes under a **Payment proof** toggle, plus a receipt they can download and verify.
 
-**Tie rule (shown in the UI):** if both sides have the same total, including 0–0, every hold from that round is cancelled, so nobody pays for a tie. The default is an instant 20 s rematch with the same two songs. If the rematch ties too, the host picks the song, shown on screen as "Tie broken by host". In room settings the host can switch to "host picks on the first tie". The host's pick only chooses the song: no money moves on a tie.
+**Tie rule (shown in the UI):** if both sides have the same total, including 0–0, every hold from that round is cancelled, so nobody pays for a tie. The default is an instant 20 s rematch with the same two songs. If the rematch ties too, the host picks the song, shown on screen as "Tie broken by the DJ". In room settings the host can switch to "host picks on the first tie". The host's pick only chooses the song: no money moves on a tie.
 
-**Money rules:** one vote per guest per round. Switching sides before t = 0 cancels the old hold and creates a new one. Losing or tying refunds the voucher, winning spends it. Host earnings = the sum of settled winning holds, shown on the host screen. Resolution is idempotent and locked: the server timer, the host's "End round now" and late client calls can't settle or cancel anything twice.
+**Money rules:** one vote per guest per round. Switching sides before t = 0 cancels the old hold and creates a new one, but only after checking the new stake is affordable, and only if the cancel really succeeded (otherwise the old vote stays and the guest sees an error), so a guest never loses a vote or holds two. Losing or tying refunds the voucher, winning spends it. Host earnings = the sum of settled winning holds, shown on the host screen. Resolution is idempotent and locked: the server timer, the host's "End round now" and late client calls can't settle or cancel anything twice. Closing a room waits for a resolution in progress, then returns every held vote; a tie in a closing room never opens a rematch.
+
+**Privacy and limits:** a preimage is only ever shown after `settle_invoice` succeeds; a failed settle is logged with the preimage hidden. The public log on `/` and `/verify` never names a room. At most 300 rooms are active at once; idle rooms are swept every 10 minutes, together with their RPC log, payment-hash index and live listeners.
 
 ## Why only Fiber can do this
 
@@ -147,7 +149,7 @@ flowchart LR
 ```bash
 npm install
 npm run dev          # http://localhost:3000, sandbox mode
-npm test             # Vitest: 38 tests, 2 real-node tests skipped without FIBER_RPC_URL
+npm test             # Vitest: 50 tests, 2 real-node tests skipped without FIBER_RPC_URL
 npm run build && npm start
 npm run e2e          # against a running server; writes docs/e2e-run-trace.{json,md}
 ```
@@ -188,6 +190,7 @@ Rooms live in memory in one server process. On serverless hosting (e.g. Vercel),
 | `tests/tiebreak.test.ts` | Tie → rematch with every hold cancelled; second tie → host pick; "host picks on first tie" setting; 0–0 |
 | `tests/multi-guest.test.ts` | 6 guests, mixed amounts: exactly the winners settle, losers cancel, host earns the winning total; `Open → Received → Paid/Cancelled` history; payer-side `get_payment` read-back; idempotent concurrent resolution; switching sides; late votes; insufficient balance |
 | `tests/verify.test.ts` | Accepts valid winner and loser receipts, rejects a tampered preimage and contradicting payer status |
+| `tests/hardening.test.ts` | An unaffordable side switch never touches the old hold; a failed cancel creates no second hold; a failed `settle_invoice` never logs the preimage; the 300-room cap; idle sweep clears the log, hash index and listeners; closing waits for an in-flight resolution and never opens a rematch; the win rule is locked per round; 10–120 s bounds; the verifier rejects settled-but-not-Paid and returned-but-Paid receipts and labels offline cancellations "Structurally consistent — node verification required" |
 | `tests/live-contract.test.ts` | The live HTTP client against a fake fnn endpoint: JSON-RPC envelope, positional params, Bearer token, error mapping, URL redaction, mode selection. Real-node hold → settle / cancel, skipped without `FIBER_RPC_URL` |
 
 ## End-to-end run trace

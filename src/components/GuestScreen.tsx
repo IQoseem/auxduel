@@ -1,16 +1,17 @@
 "use client";
 // Guest / crowd screen (phone, portrait): join, voucher balance, back a song with one tap,
-// then the result flip: "Settled — Your song is playing!" or "Returned — 100% refunded instantly!".
-import Link from "next/link";
+// then the result flip: "Paid — your song is playing!" or "Returned — 100% back to you, instantly".
 import { useEffect, useMemo, useState } from "react";
 import { api, loadGuestRaw, saveGuest, type GuestIdentity } from "@/lib/clientApi";
 import { formatCkb, shannonsToCkb, shortHash } from "@/lib/hash";
 import type { PublicRound, PublicVote, Side } from "@/lib/publicTypes";
 import type { Song } from "@/lib/songs";
+import { Wordmark } from "./Brand";
 import { Loading, RoomGone } from "./HostScreen";
 import { Inspector } from "./Inspector";
 import { ModeBadge } from "./ModeBadge";
-import { ResultCard } from "./Receipt";
+import { PaymentProof, ResultCard } from "./Receipt";
+import { SongArt } from "./SongArt";
 import { TugOfWar } from "./TugOfWar";
 import { useClientValue } from "./useClientValue";
 import { useCountdown, useRoom } from "./useRoom";
@@ -163,13 +164,13 @@ export function GuestScreen({ roomId }: { roomId: string }) {
       <div className="rounded-2xl border border-line bg-panel px-4 py-3">
         <div className="flex items-baseline justify-between">
           <span className="text-sm text-muted">Hi {meGuest.nickname}</span>
-          <span className="text-xs text-muted">venue voucher</span>
+          <span className="text-xs uppercase tracking-widest text-muted">venue voucher</span>
         </div>
-        <div className="font-display text-3xl">Venue voucher: {formatCkb(meGuest.availableShannons)}</div>
-        <div className="mt-1 flex flex-wrap gap-x-4 text-xs text-muted">
-          {BigInt(meGuest.lockedShannons) > 0n && <span className="text-side-b">locked {formatCkb(meGuest.lockedShannons)}</span>}
-          <span>spent {formatCkb(meGuest.spentShannons)}</span>
-          <span>refunded {formatCkb(meGuest.refundedShannons)}</span>
+        <div className="font-display text-4xl font-extrabold tabular-nums">{formatCkb(meGuest.availableShannons)}</div>
+        <div className="mt-1 flex flex-wrap gap-x-4 text-sm">
+          {BigInt(meGuest.lockedShannons) > 0n && <span className="text-side-b">Locked {formatCkb(meGuest.lockedShannons)}</span>}
+          <span className="text-gold">Paid {formatCkb(meGuest.spentShannons)}</span>
+          <span className="text-mint">Returned {formatCkb(meGuest.refundedShannons)}</span>
         </div>
       </div>
 
@@ -190,8 +191,11 @@ export function GuestScreen({ roomId }: { roomId: string }) {
           )}
           <div className="flex items-end justify-between">
             <div>
-              <div className="text-xs uppercase tracking-widest text-muted">Round {round.number}{round.rematchOf ? " · rematch" : ""}</div>
-              <div className="font-display text-2xl">Pick the next song</div>
+              <div className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
+                Round {String(round.number).padStart(2, "0")}
+                {round.rematchOf ? " · rematch" : ""}
+              </div>
+              <div className="font-display text-2xl">Back the next track</div>
             </div>
             <div className={`font-display text-5xl font-extrabold tabular-nums ${remaining < 5000 ? "text-danger" : ""}`}>
               {round.status === "resolving" ? 0 : Math.ceil(remaining / 1000)}
@@ -200,12 +204,13 @@ export function GuestScreen({ roomId }: { roomId: string }) {
           </div>
           <TugOfWar round={round} />
           {round.status === "open" && (
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex items-center gap-2 text-sm" role="group" aria-label="Stake">
               <span className="text-muted">Stake</span>
               {stakes.map((s) => (
                 <button
                   key={s}
                   onClick={() => setStake(s)}
+                  aria-pressed={amount === s}
                   className={`rounded-full px-3 py-1 font-semibold ${amount === s ? "bg-text text-ink" : "bg-panel2 text-muted"}`}
                 >
                   {s} CKB
@@ -226,16 +231,21 @@ export function GuestScreen({ roomId }: { roomId: string }) {
             />
           ))}
           {active && (
-            <div className="rounded-2xl border border-side-b/40 bg-side-b/10 p-4 text-sm">
-              <div className="font-display text-xl text-side-b">
-                {active.status === "pending" ? "Locking on Fiber…" : `Locked ${formatCkb(active.amountShannons)} — waiting for the result`}
+            <div className="rounded-2xl border border-side-b/40 bg-side-b/10 p-4 text-sm" aria-live="polite">
+              <div className="text-xs font-bold uppercase tracking-[0.2em] text-side-b">{active.status === "pending" ? "Locking…" : "Locked"}</div>
+              <div className="font-display text-2xl">
+                {formatCkb(active.amountShannons)} on Song {active.side}: {(active.side === "A" ? round.songA : round.songB).title}
               </div>
-              <div className="mt-1 font-mono text-xs text-muted">
-                payment_hash {shortHash(active.paymentHash, 10)} · invoice {active.invoiceStatus ?? "…"}
-              </div>
-              <div className="mt-1 text-xs text-muted">
-                Held in a Fiber hold invoice: nobody has your money yet. Win and it pays the DJ; lose and it comes straight back.
-              </div>
+              <div className="mt-1 text-sm text-muted">Nobody has your money yet. Win: it pays the DJ. Lose: it comes straight back.</div>
+              <PaymentProof>
+                <div>
+                  <div className="text-muted">payment_hash</div>
+                  <div className="break-all">{active.paymentHash ?? "…"}</div>
+                </div>
+                <div className="text-muted">
+                  Fiber hold invoice · status {active.invoiceStatus ?? "…"} ({shortHash(active.paymentHash, 6)})
+                </div>
+              </PaymentProof>
             </div>
           )}
           {round.status === "resolving" && <Waiting text="t = 0 · settling on Fiber…" />}
@@ -254,10 +264,10 @@ export function GuestScreen({ roomId }: { roomId: string }) {
 function Header({ roomId, mode, label }: { roomId: string; mode: "live" | "sandbox"; label: string }) {
   return (
     <header className="flex items-center justify-between gap-2">
-      <Link href="/" className="font-display text-lg font-bold">
-        <span className="text-side-a">Aux</span>
-        <span className="text-side-b">Duel</span> <span className="font-mono text-sm text-muted">· {roomId}</span>
-      </Link>
+      <span className="flex items-center gap-2">
+        <Wordmark size="sm" />
+        <span className="font-mono text-sm text-muted">· {roomId}</span>
+      </span>
       <ModeBadge mode={mode} label={label} compact />
     </header>
   );
@@ -288,20 +298,26 @@ function BackCard({
   const sameStake = mine && shannonsToCkb(active!.amountShannons) === amount;
   const label = mine
     ? sameStake
-      ? `Backed ✓ · ${formatCkb(active!.amountShannons)} locked`
-      : `Change stake · ${amount} CKB`
+      ? `Locked ✓ · ${formatCkb(active!.amountShannons)}`
+      : `Change to ${amount} CKB`
     : active
-      ? `Switch to Song ${side} · ${amount} CKB`
-      : `Back this song · ${amount} CKB`;
+      ? `Switch here · ${amount} CKB`
+      : `Back · ${amount} CKB`;
+  // Two buttons that both read "Back · 10 CKB" would sound identical to a screen reader.
+  const which = `Song ${side}: ${song.title}`;
+  const ariaLabel = closed
+    ? `Voting closed for ${which}`
+    : mine
+      ? sameStake
+        ? `${which} — backed, ${formatCkb(active!.amountShannons)} locked`
+        : `Change your stake on ${which} to ${amount} CKB`
+      : active
+        ? `Switch your vote to ${which} with ${amount} CKB`
+        : `Back ${which} with ${amount} CKB`;
   return (
     <div className={`overflow-hidden rounded-2xl border bg-panel ${side === "A" ? "border-side-a/50" : "border-side-b/50"} ${mine ? (side === "A" ? "glow-a" : "glow-b") : ""}`}>
       <div className="flex gap-3 p-3">
-        {song.youtubeId ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`https://i.ytimg.com/vi/${song.youtubeId}/mqdefault.jpg`} alt="" className="h-16 w-28 shrink-0 rounded-lg object-cover" />
-        ) : (
-          <div className="flex h-16 w-28 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-side-a/40 to-side-b/40 text-2xl">♪</div>
-        )}
+        <SongArt song={song} side={side} live={!closed} className="h-16 w-28 shrink-0 rounded-lg" />
         <div className="min-w-0">
           <div className={`font-display text-sm font-bold ${sideText(side)}`}>Song {side}</div>
           <div className="truncate font-display text-lg leading-tight">{song.title}</div>
@@ -311,6 +327,7 @@ function BackCard({
       <button
         disabled={closed || !!busy || sameStake}
         onClick={onBack}
+        aria-label={busy === side ? `Locking your vote on ${which}` : ariaLabel}
         className={`w-full py-4 font-display text-lg font-bold transition active:scale-[0.99] disabled:opacity-70 ${
           side === "A" ? "bg-side-a text-ink" : "bg-side-b text-ink"
         }`}
@@ -324,6 +341,17 @@ function BackCard({
 function Outcome({ round, final }: { round: PublicRound; final?: PublicVote }) {
   const o = round.outcome;
   if (!o) return null;
+  if (o.kind === "tie" && o.next === "closed") {
+    return (
+      <div className="flex flex-col gap-3">
+        <div className="pop rounded-2xl border border-gold/50 bg-gold/10 p-5 text-center">
+          <div className="font-display text-3xl text-gold">It&apos;s a tie</div>
+          <p className="mt-1 text-sm text-muted">Everyone got their CKB back. The host closed the room.</p>
+        </div>
+        {final && <ResultCard vote={final} songTitle="" />}
+      </div>
+    );
+  }
   if (o.kind === "tie" && o.next === "host_pick") {
     return (
       <div className="flex flex-col gap-3">
@@ -340,13 +368,13 @@ function Outcome({ round, final }: { round: PublicRound; final?: PublicVote }) {
   return (
     <div className="flex flex-col gap-3">
       <div className={`pop rounded-2xl border bg-panel p-4 text-center ${o.side === "A" ? "border-side-a/50" : "border-side-b/50"}`}>
-        <div className="text-xs uppercase tracking-widest text-muted">{o.tieBrokenByHost ? "Tie broken by host" : `Round ${round.number} result`}</div>
+        <div className="text-xs uppercase tracking-widest text-muted">{o.tieBrokenByHost ? "Tie broken by the DJ" : `Round ${String(round.number).padStart(2, "0")} result`}</div>
         <div className="font-display text-2xl">
           <span className={sideText(o.side)}>Song {o.side}</span> wins: {song.title}
         </div>
         {round.batch && round.batch.settled + round.batch.cancelled > 0 && (
           <div className="mt-1 text-xs text-muted">
-            {round.batch.settled} settled · {round.batch.cancelled} returned in {Math.round(round.batch.totalMs)} ms
+            {round.batch.settled} paid · {round.batch.cancelled} returned in {Math.round(round.batch.totalMs)} ms
           </div>
         )}
       </div>

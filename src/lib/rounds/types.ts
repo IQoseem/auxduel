@@ -78,7 +78,9 @@ export interface Totals {
 export type RoundOutcome =
   | { kind: "winner"; side: Side; decidedBy: "crowd" | "host"; tieBrokenByHost: boolean }
   | { kind: "tie"; next: "rematch"; rematchRound: number }
-  | { kind: "tie"; next: "host_pick" };
+  | { kind: "tie"; next: "host_pick" }
+  /** The host closed the room while the round was being resolved: everyone refunded, no rematch. */
+  | { kind: "tie"; next: "closed" };
 
 export interface BatchSummary {
   settled: number;
@@ -101,6 +103,8 @@ export interface Round {
   votes: Vote[];
   /** 0 = normal round, 1 = rematch after a tie. */
   tieDepth: 0 | 1;
+  /** The win rule is fixed when the round starts; changing room settings only affects the next round. */
+  winBy: WinBy;
   rematchOf?: number;
   totals?: Totals;
   outcome?: RoundOutcome;
@@ -130,6 +134,8 @@ export interface Room {
   fiber: RoomFiber;
   version: number;
   closed: boolean;
+  /** Set as soon as closeRoom starts, so nothing new (votes, rounds, rematches) begins meanwhile. */
+  closing?: boolean;
   judge: boolean;
 }
 

@@ -8,7 +8,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { createRoomFiber, type RoomFiber } from "@/lib/fiber";
 import { pollUntil } from "@/lib/fiber/client";
 import { newPreimage, sha256OfPreimage } from "@/lib/fiber/crypto";
-import { logEntry, logNote } from "@/lib/fiber/rpcLog";
+import { dropLog, logEntry, logNote } from "@/lib/fiber/rpcLog";
 import { globalSingleton } from "@/lib/globalStore";
 import { ckbToShannons, formatCkb, sha256Hex, shortHash, type Hex } from "@/lib/hash";
 import { cleanNickname, funName } from "@/lib/names";
@@ -34,7 +34,14 @@ export const MAX_VOTE_SHANNONS = ckbToShannons(50);
 /** Longer than any round, so holds never expire mid-round. */
 export const HOLD_EXPIRY_SECONDS = 600;
 export const MAX_GUESTS = 200;
+/** Rooms live in memory: cap them so one server can't be filled up. */
+export const MAX_ACTIVE_ROOMS = 300;
+export const MIN_ROUND_SECONDS = 10;
+export const MAX_ROUND_SECONDS = 120;
+/** A room nobody is watching is swept after an idle hour; any room after three idle hours. */
+const IDLE_UNWATCHED_MS = 60 * 60 * 1000;
 const IDLE_ROOM_MS = 3 * 60 * 60 * 1000;
+const SWEEP_EVERY_MS = 10 * 60 * 1000;
 const PENDING_VOTE_WAIT_MS = 20_000;
 
 export interface EngineConfig {
@@ -58,6 +65,7 @@ const state = globalSingleton("engine", () => ({
   listeners: new Map<string, Set<(room: Room) => void>>(),
   runtime: new WeakMap<Round, RoundRuntime>(),
   locks: new Map<string, Promise<void>>(),
+  sweeper: null as ReturnType<typeof setInterval> | null,
 }));
 
 function runtime(round: Round): RoundRuntime {
@@ -139,7 +147,9 @@ function applySettings(base: RoomSettings, input: SettingsInput = {}): RoomSetti
   }
   if (input.roundSeconds !== undefined) {
     const r = Math.round(Number(input.roundSeconds));
-    if (!Number.isFinite(r) || r < 10 || r > 120) throw new UserError("Round length must be 10–120 seconds");
+    if (!Number.isFinite(r) || r < MIN_ROUND_SECONDS || r > MAX_ROUND_SECONDS) {
+      throw new UserError(`Round length must be ${MIN_ROUND_SECONDS}–${MAX_ROUND_SECONDS} seconds`);
+    }
     s.roundSeconds = r;
   }
   if (input.tieRule !== undefined) {
@@ -162,7 +172,11 @@ export const DEFAULT_SETTINGS: RoomSettings = {
 };
 
 export async function createRoom(opts: { judge?: boolean; settings?: SettingsInput } = {}): Promise<Room> {
+  ensureSweeper();
   await sweepIdleRooms();
+  if (activeRoomCount() >= MAX_ACTIVE_ROOMS) {
+    throw new UserError(`This server is at its limit of ${MAX_ACTIVE_ROOMS} active rooms. Try again in a few minutes.`, 503);
+  }
   const settings = applySettings(DEFAULT_SETTINGS, opts.settings);
   const id = newRoomId();
   const fiber = await (engineConfig.fiberFactory ?? createRoomFiber)(id);
@@ -224,6 +238,11 @@ export function currentRound(room: Room): Round | undefined {
 
 /** Host abandons the room: every open hold is cancelled so no guest money stays locked. */
 export async function closeRoom(room: Room, reason = "Host closed the room") {
+  if (room.closed) return;
+  // From here on no vote, round or rematch can start.
+  room.closing = true;
+  // Let a resolution that is already running finish its settle/cancel batch first.
+  await Promise.allSettled(room.rounds.map((r) => state.runtime.get(r)?.resolving).filter(Boolean));
   const round = currentRound(room);
   if (round) {
     const rt = runtime(round);
@@ -243,14 +262,49 @@ export async function closeRoom(room: Room, reason = "Host closed the room") {
   emit(room);
 }
 
-async function sweepIdleRooms() {
-  const cutoff = Date.now() - IDLE_ROOM_MS;
+function activeRoomCount(): number {
+  let n = 0;
+  for (const room of state.rooms.values()) if (!room.closed) n++;
+  return n;
+}
+
+function watchers(roomId: string): number {
+  return state.listeners.get(roomId)?.size ?? 0;
+}
+
+/** Sweep on a timer as well as on room creation, so idle rooms go even when nobody creates new ones. */
+function ensureSweeper() {
+  if (state.sweeper) return;
+  state.sweeper = setInterval(() => void sweepIdleRooms().catch(() => {}), SWEEP_EVERY_MS);
+  state.sweeper.unref?.();
+}
+
+/**
+ * Close and forget idle rooms: unwatched for an hour, or idle for three hours, or closed for 10 minutes.
+ * Everything the room owns goes with it: its RPC log, its payment-hash index entries and its listeners.
+ */
+export async function sweepIdleRooms(now = Date.now()): Promise<number> {
+  let swept = 0;
   for (const room of [...state.rooms.values()]) {
-    if (room.lastActivity < cutoff) {
-      if (!room.closed) await closeRoom(room, "Room expired after 3 idle hours").catch(() => {});
-      state.rooms.delete(room.id);
-    }
+    const idle = now - room.lastActivity;
+    const expired = room.closed
+      ? idle > SWEEP_EVERY_MS
+      : idle > IDLE_ROOM_MS || (idle > IDLE_UNWATCHED_MS && watchers(room.id) === 0);
+    if (!expired) continue;
+    if (!room.closed) await closeRoom(room, "Room expired after being idle").catch(() => {});
+    forgetRoom(room);
+    swept++;
   }
+  return swept;
+}
+
+function forgetRoom(room: Room) {
+  state.rooms.delete(room.id);
+  for (const round of room.rounds) {
+    for (const v of round.votes) if (v.paymentHash) state.byPaymentHash.delete(v.paymentHash);
+  }
+  state.listeners.delete(room.id);
+  dropLog(room.id);
 }
 
 // ------------------------------------------------------------------ guests
@@ -302,17 +356,20 @@ export function startRound(room: Room, input: { songA: Song; songB: Song; durati
   if (cur && (cur.status === "open" || cur.status === "resolving")) {
     throw new UserError("A round is already running", 409);
   }
+  if (room.closing) throw new UserError("This room is closing", 410);
   const durationSec = input.durationSec ?? room.settings.roundSeconds;
-  if (!Number.isFinite(durationSec) || durationSec < 5 || durationSec > 120) {
-    throw new UserError("Round length must be 5–120 seconds");
+  if (!Number.isFinite(durationSec) || durationSec < MIN_ROUND_SECONDS || durationSec > MAX_ROUND_SECONDS) {
+    throw new UserError(`Round length must be ${MIN_ROUND_SECONDS}–${MAX_ROUND_SECONDS} seconds`);
   }
   if (input.songA.id === input.songB.id) throw new UserError("Pick two different songs");
-  return openRound(room, { songA: input.songA, songB: input.songB, durationSec, tieDepth: 0 });
+  return openRound(room, { songA: input.songA, songB: input.songB, durationSec, tieDepth: 0, winBy: room.settings.winBy });
 }
+
+const WIN_RULE_TEXT: Record<WinBy, string> = { amount: "most CKB backed wins", voters: "most backers wins" };
 
 function openRound(
   room: Room,
-  r: { songA: Song; songB: Song; durationSec: number; tieDepth: 0 | 1; rematchOf?: number },
+  r: { songA: Song; songB: Song; durationSec: number; tieDepth: 0 | 1; rematchOf?: number; winBy: WinBy },
 ): Round {
   const now = Date.now();
   const round: Round = {
@@ -326,13 +383,14 @@ function openRound(
     votes: [],
     tieDepth: r.tieDepth,
     rematchOf: r.rematchOf,
+    winBy: r.winBy,
   };
   room.rounds.push(round);
   logNote(
     room.id,
     room.mode,
     `Round ${round.number}${r.rematchOf ? ` (rematch of round ${r.rematchOf})` : ""} started: ` +
-      `A "${round.songA.title}" vs B "${round.songB.title}" · ${round.durationSec} s · vote ${formatCkb(room.settings.voteAmountShannons)}`,
+      `A "${round.songA.title}" vs B "${round.songB.title}" · ${round.durationSec} s · vote ${formatCkb(room.settings.voteAmountShannons)} · ${WIN_RULE_TEXT[round.winBy]}`,
   );
   scheduleResolve(room, round);
   emit(room);
@@ -371,6 +429,7 @@ export interface CastVoteInput {
 export async function castVote(room: Room, guest: Guest, input: CastVoteInput): Promise<Vote> {
   if (input.side !== "A" && input.side !== "B") throw new UserError("Side must be A or B");
   return withLock(`vote:${room.id}:${guest.id}`, async () => {
+    if (room.closing) throw new UserError("This room is closing", 410);
     const round = currentRound(room);
     if (!round || round.status !== "open" || Date.now() >= round.endsAt) {
       throw new UserError("Voting is closed for this round", 409);
@@ -383,13 +442,25 @@ export async function castVote(room: Room, guest: Guest, input: CastVoteInput): 
     const work = (async () => {
       const existing = round.votes.find((v) => v.guestId === guest.id && v.status === "held");
       if (existing && existing.side === input.side && existing.amountShannons === amount) return existing;
-      if (existing) {
-        // One vote per guest per round: switching sides cancels the old hold first.
-        await cancelVote(room, existing, "changed");
-        emit(room);
+      // Check the new stake is affordable BEFORE touching the old hold (whose amount comes back on
+      // cancel), so an unaffordable switch never wipes a vote the guest already has.
+      const spendable = guest.availableShannons + (existing ? existing.amountShannons : 0n);
+      if (spendable < amount) {
+        throw new UserError(
+          `Not enough voucher balance for ${formatCkb(amount)} (${formatCkb(guest.availableShannons)} free` +
+            `${existing ? ` + ${formatCkb(existing.amountShannons)} in your current vote` : ""})` +
+            `${existing ? ". Your current vote stays as it is." : ""}`,
+          402,
+        );
       }
-      if (guest.availableShannons < amount) {
-        throw new UserError(`Not enough voucher balance (${formatCkb(guest.availableShannons)} left)`, 402);
+      if (existing) {
+        // One vote per guest per round: switching cancels the old hold first. Only if that cancel
+        // really succeeded do we create the new hold, so a guest can never end up with two.
+        const cancelled = await cancelVote(room, existing, "changed", { keepOnFailure: true });
+        emit(room);
+        if (cancelled !== "cancelled") {
+          throw new UserError("Couldn't release your current vote on Fiber, so it stays as it is. Please try again.", 502);
+        }
       }
       return holdVote(room, round, guest, input.side, amount);
     })();
@@ -527,7 +598,12 @@ async function settleVote(room: Room, vote: Vote): Promise<"settled" | "failed">
   }
 }
 
-async function cancelVote(room: Room, vote: Vote, reason: CancelReason): Promise<"cancelled" | "failed"> {
+async function cancelVote(
+  room: Room,
+  vote: Vote,
+  reason: CancelReason,
+  opts: { keepOnFailure?: boolean } = {},
+): Promise<"cancelled" | "failed"> {
   const t0 = performance.now();
   try {
     const res = await room.fiber.host.cancelInvoice(vote.paymentHash!);
@@ -545,6 +621,14 @@ async function cancelVote(room: Room, vote: Vote, reason: CancelReason): Promise
     }
     return "cancelled";
   } catch (e) {
+    if (opts.keepOnFailure) {
+      // The hold is still in place on the node: leave the vote exactly as it was.
+      logNote(room.id, room.mode, `${vote.nickname}: cancel_invoice failed (${errMsg(e)}), current vote kept`, {
+        ok: false,
+        paymentHash: vote.paymentHash ?? undefined,
+      });
+      return "failed";
+    }
     vote.error = `cancel_invoice failed: ${errMsg(e)}`;
     vote.status = "failed";
     return "failed";
@@ -585,7 +669,7 @@ async function doResolve(room: Room, round: Round, trigger: ResolveTrigger): Pro
   const held = round.votes.filter((v) => v.status === "held");
   const totals = tally(held);
   round.totals = totals;
-  const winner = winnerOf(totals, room.settings.winBy);
+  const winner = winnerOf(totals, round.winBy);
   logNote(
     room.id,
     room.mode,
@@ -642,13 +726,17 @@ async function doResolve(room: Room, round: Round, trigger: ResolveTrigger): Pro
   } else {
     round.status = "tied";
     const next = nextStepAfterTie(round.tieDepth, room.settings.tieRule);
-    if (next === "rematch") {
+    if (room.closing || room.closed) {
+      round.outcome = { kind: "tie", next: "closed" };
+      logNote(room.id, room.mode, "Tie: every hold cancelled, nobody pays. The room is closing, so no rematch.");
+    } else if (next === "rematch") {
       const rematch = openRound(room, {
         songA: round.songA,
         songB: round.songB,
         durationSec: room.settings.rematchSeconds,
         tieDepth: 1,
         rematchOf: round.number,
+        winBy: round.winBy,
       });
       round.outcome = { kind: "tie", next: "rematch", rematchRound: rematch.number };
       logNote(room.id, room.mode, `Tie: every hold cancelled, nobody pays. Instant rematch: round ${rematch.number}`);
@@ -774,6 +862,7 @@ export function findVoteByHash(paymentHash: string): { room: Room; round: Round;
 }
 
 export function _resetForTests() {
+  for (const room of state.rooms.values()) dropLog(room.id);
   state.rooms.clear();
   state.byPaymentHash.clear();
   state.listeners.clear();

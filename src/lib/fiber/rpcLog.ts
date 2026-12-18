@@ -76,6 +76,19 @@ export function getLog(scope: string, sinceSeq = 0): RpcLogEntry[] {
   return scopeOf(scope).entries.filter((e) => e.seq > sinceSeq);
 }
 
+/** Forget a scope completely (entries and listeners), e.g. when an idle room is swept. */
+export function dropLog(scope: string) {
+  const s = scopes.get(scope);
+  if (!s) return;
+  s.listeners.clear();
+  s.entries.length = 0;
+  scopes.delete(scope);
+}
+
+export function hasLog(scope: string): boolean {
+  return scopes.has(scope);
+}
+
 export function subscribeLog(scope: string, fn: Listener): () => void {
   const s = scopeOf(scope);
   s.listeners.add(fn);

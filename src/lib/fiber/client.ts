@@ -90,7 +90,8 @@ export class FiberClient {
         kind: "rpc",
         node: this.node,
         method,
-        params,
+        // A failed call never reveals a preimage: it only becomes public when settle_invoice succeeds.
+        params: hidePreimages(params),
         error: e,
         latencyMs,
         ok: false,
@@ -104,6 +105,7 @@ export class FiberClient {
   nodeInfo() {
     return this.call<NodeInfo>("node_info", []);
   }
+
 
   listChannels(params: ListChannelsParams = {}) {
     return this.call<{ channels: Channel[] }>("list_channels", [params]);
@@ -178,4 +180,15 @@ export async function pollUntil<T>(
     last = await fn();
   }
   return last;
+}
+
+export const HIDDEN_PREIMAGE = "(hidden: the call failed, so the preimage was not revealed)";
+
+/** Copy of the params with every payment_preimage replaced, for logging failed calls. */
+export function hidePreimages(params: unknown[]): unknown[] {
+  return params.map((p) =>
+    p && typeof p === "object" && "payment_preimage" in (p as Record<string, unknown>)
+      ? { ...(p as Record<string, unknown>), payment_preimage: HIDDEN_PREIMAGE }
+      : p,
+  );
 }

@@ -32,11 +32,26 @@ export async function GET(req: Request) {
     const receipt = buildReceipt(room, round, vote);
     let nodeStatus: string | null = null;
     let nodeError: string | null = null;
+    // The full get_invoice call (its result includes the invoice description, which names the room)
+    // goes to the room's own log. The public log on / and /verify only gets a room-free summary.
+    const t0 = performance.now();
     try {
-      nodeStatus = (await room.fiber.host.withLabel("host (verifier)", "global").getInvoice(paymentHash as Hex)).status;
+      nodeStatus = (await room.fiber.host.withLabel("host (verifier)").getInvoice(paymentHash as Hex)).status;
     } catch (e) {
       nodeError = e instanceof Error ? e.message : String(e);
     }
+    logEntry("global", {
+      mode: room.mode,
+      kind: "rpc",
+      node: "host (verifier)",
+      method: "get_invoice",
+      params: [{ payment_hash: paymentHash }],
+      result: nodeStatus ? { status: nodeStatus } : undefined,
+      error: nodeError ? { code: -1, message: nodeError } : undefined,
+      latencyMs: Math.round((performance.now() - t0) * 100) / 100,
+      ok: !!nodeStatus,
+      paymentHash,
+    });
     const result = verifyReceipt(receipt);
     const nodeCheck: VerifyCheck = {
       label: `${room.mode === "live" ? "fnn node" : "sandbox node"} get_invoice status matches the receipt`,
@@ -49,7 +64,7 @@ export async function GET(req: Request) {
       kind: "verify",
       paymentHash,
       ok: valid,
-      text: `Verified receipt ${shortHash(paymentHash)} (room ${room.id}, round ${round.number}): ${result.kind} · ${valid ? "valid ✓" : "NOT valid ✗"}`,
+      text: `Verified receipt ${shortHash(paymentHash)}: ${result.kind} · ${valid ? "valid ✓" : "NOT valid ✗"}`,
     });
     return json({ found: true, mode: room.mode, receipt, nodeStatus, result, nodeCheck, pastedCheck, valid });
   });

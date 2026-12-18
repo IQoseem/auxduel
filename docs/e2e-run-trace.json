@@ -1,6 +1,6 @@
 {
   "app": "AuxDuel",
-  "generated_at": "2026-12-18T15:47:54.271Z",
+  "generated_at": "2026-12-18T21:17:01.507Z",
   "mode": "sandbox",
   "mode_label": "Sandbox — simulated Fiber node (fnn v0.10.1 schema)",
   "mode_reason": "No FIBER_RPC_URL set, so no fnn node is connected",
@@ -8,77 +8,77 @@
   "server": "local server",
   "round_seconds": 30,
   "result": "all checks passed",
-  "room": "4NAS",
+  "room": "99JS",
   "measurements": {
     "vote_hold_ms": {
       "n": 10,
-      "min": 0.07,
-      "median": 0.14,
-      "max": 0.36
+      "min": 0.05,
+      "median": 0.09,
+      "max": 0.34
     },
     "new_invoice_ms": {
       "n": 10,
-      "min": 0.02,
-      "median": 0.06,
-      "max": 0.14
+      "min": 0.01,
+      "median": 0.03,
+      "max": 0.11
     },
     "send_payment_ms": {
       "n": 10,
       "min": 0.01,
-      "median": 0.02,
-      "max": 0.06
+      "median": 0.01,
+      "max": 0.07
     },
     "get_invoice_ms": {
-      "n": 10,
-      "min": 0.01,
+      "n": 14,
+      "min": 0,
       "median": 0.01,
-      "max": 0.05
+      "max": 0.06
     },
     "settle_invoice_ms": {
       "n": 2,
-      "min": 0.45,
-      "median": 0.96,
-      "max": 1.47
+      "min": 0.14,
+      "median": 0.24,
+      "max": 0.33
     },
     "cancel_invoice_ms": {
       "n": 8,
-      "min": 0.01,
-      "median": 0.16,
-      "max": 0.23
+      "min": 0.03,
+      "median": 0.09,
+      "max": 0.19
     },
     "get_payment_ms": {
       "n": 9,
-      "min": 0.04,
-      "median": 0.1,
-      "max": 0.26
+      "min": 0.02,
+      "median": 0.04,
+      "max": 0.06
     },
     "batch_ms": [
       {
         "round": 1,
         "settled": 2,
         "cancelled": 2,
-        "total_ms": 2.1
+        "total_ms": 0.56
       },
       {
         "round": 2,
         "settled": 0,
         "cancelled": 3,
-        "total_ms": 0.52
+        "total_ms": 0.49
       },
       {
         "round": 3,
         "settled": 0,
         "cancelled": 2,
-        "total_ms": 0.37
+        "total_ms": 0.23
       }
     ],
-    "round1_resolved_after_t0_ms": 20
+    "round1_resolved_after_t0_ms": 27
   },
   "rpc_call_counts": {
     "node_info": 1,
     "new_invoice": 10,
     "send_payment": 10,
-    "get_invoice": 10,
+    "get_invoice": 14,
     "settle_invoice": 2,
     "cancel_invoice": 8,
     "get_payment": 9,
@@ -105,8 +105,8 @@
         "settled": 2,
         "cancelled": 2,
         "failed": 0,
-        "totalMs": 2.1,
-        "at": "2026-12-18T15:47:03.894Z",
+        "totalMs": 0.56,
+        "at": "2026-12-18T21:16:10.994Z",
         "settledShannons": "3000000000",
         "refundedShannons": "2500000000"
       },
@@ -115,105 +115,105 @@
           "guest": "NeonLynx",
           "side": "A",
           "amount_ckb": 10,
-          "payment_hash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+          "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
           "transitions": [
             {
               "status": "Open",
-              "at": "2026-12-18T15:46:33.887Z"
+              "at": "2026-12-18T21:15:40.978Z"
             },
             {
               "status": "Received",
-              "at": "2026-12-18T15:46:33.887Z"
+              "at": "2026-12-18T21:15:40.978Z"
             },
             {
               "status": "Paid",
-              "at": "2026-12-18T15:47:03.894Z"
+              "at": "2026-12-18T21:16:10.994Z"
             }
           ],
           "final_status": "Paid",
           "payer_payment": "Success",
           "outcome": "settled",
-          "preimage": "0x49a7d3bf47f9c2006b392f105c6ad6b2575593c7039b124c48360ddfd2a790cc",
-          "hold_latency_ms": 0.36,
-          "resolve_latency_ms": 1.72
-        },
-        {
-          "guest": "BassOwl",
-          "side": "A",
-          "amount_ckb": 20,
-          "payment_hash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-          "transitions": [
-            {
-              "status": "Open",
-              "at": "2026-12-18T15:46:33.889Z"
-            },
-            {
-              "status": "Received",
-              "at": "2026-12-18T15:46:33.889Z"
-            },
-            {
-              "status": "Paid",
-              "at": "2026-12-18T15:47:03.894Z"
-            }
-          ],
-          "final_status": "Paid",
-          "payer_payment": "Success",
-          "outcome": "settled",
-          "preimage": "0x3308b31a4086e94ae51153cdcc214230940448fc22b93c446389fd6493fdb922",
-          "hold_latency_ms": 0.1,
-          "resolve_latency_ms": 0.78
+          "preimage": "0x97238f09d33cd2daaf95d253fa04d92238cd8704a540785562074b63a8b76fba",
+          "hold_latency_ms": 0.34,
+          "resolve_latency_ms": 0.42
         },
         {
           "guest": "EchoFox",
           "side": "B",
           "amount_ckb": 15,
-          "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+          "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
           "transitions": [
             {
               "status": "Open",
-              "at": "2026-12-18T15:46:33.890Z"
+              "at": "2026-12-18T21:15:40.979Z"
             },
             {
               "status": "Received",
-              "at": "2026-12-18T15:46:33.890Z"
+              "at": "2026-12-18T21:15:40.979Z"
             },
             {
               "status": "Cancelled",
-              "at": "2026-12-18T15:47:03.894Z"
+              "at": "2026-12-18T21:16:10.994Z"
             }
           ],
           "final_status": "Cancelled",
           "payer_payment": "Failed",
           "outcome": "returned (lost)",
           "preimage": null,
-          "hold_latency_ms": 0.07,
-          "resolve_latency_ms": 0.62
+          "hold_latency_ms": 0.08,
+          "resolve_latency_ms": 0.31
+        },
+        {
+          "guest": "BassOwl",
+          "side": "A",
+          "amount_ckb": 20,
+          "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+          "transitions": [
+            {
+              "status": "Open",
+              "at": "2026-12-18T21:15:40.980Z"
+            },
+            {
+              "status": "Received",
+              "at": "2026-12-18T21:15:40.980Z"
+            },
+            {
+              "status": "Paid",
+              "at": "2026-12-18T21:16:10.994Z"
+            }
+          ],
+          "final_status": "Paid",
+          "payer_payment": "Success",
+          "outcome": "settled",
+          "preimage": "0x876526b5c2e7fe553ebe7db801f07ec1311d7acade8b6fdc6a5738f62f1eb56e",
+          "hold_latency_ms": 0.06,
+          "resolve_latency_ms": 0.24
         },
         {
           "guest": "LunarKudu",
           "side": "B",
           "amount_ckb": 10,
-          "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+          "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
           "transitions": [
             {
               "status": "Open",
-              "at": "2026-12-18T15:46:33.891Z"
+              "at": "2026-12-18T21:15:40.981Z"
             },
             {
               "status": "Received",
-              "at": "2026-12-18T15:46:33.891Z"
+              "at": "2026-12-18T21:15:40.981Z"
             },
             {
               "status": "Cancelled",
-              "at": "2026-12-18T15:47:03.894Z"
+              "at": "2026-12-18T21:16:10.994Z"
             }
           ],
           "final_status": "Cancelled",
           "payer_payment": "Failed",
           "outcome": "returned (lost)",
           "preimage": null,
-          "hold_latency_ms": 0.1,
-          "resolve_latency_ms": 0.49
+          "hold_latency_ms": 0.05,
+          "resolve_latency_ms": 0.22
         }
       ]
     },
@@ -236,8 +236,8 @@
         "settled": 0,
         "cancelled": 3,
         "failed": 0,
-        "totalMs": 0.52,
-        "at": "2026-12-18T15:47:34.203Z",
+        "totalMs": 0.49,
+        "at": "2026-12-18T21:16:41.271Z",
         "settledShannons": "0",
         "refundedShannons": "4000000000"
       },
@@ -246,71 +246,71 @@
           "guest": "NeonLynx",
           "side": "A",
           "amount_ckb": 10,
-          "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
+          "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
           "transitions": [
             {
               "status": "Open",
-              "at": "2026-12-18T15:47:04.179Z"
+              "at": "2026-12-18T21:16:11.246Z"
             },
             {
               "status": "Received",
-              "at": "2026-12-18T15:47:04.179Z"
+              "at": "2026-12-18T21:16:11.246Z"
             },
             {
               "status": "Cancelled",
-              "at": "2026-12-18T15:47:34.203Z"
+              "at": "2026-12-18T21:16:41.271Z"
             }
           ],
           "final_status": "Cancelled",
           "payer_payment": "Failed",
           "outcome": "returned (tie)",
           "preimage": null,
-          "hold_latency_ms": 0.18,
-          "resolve_latency_ms": 0.39
+          "hold_latency_ms": 0.12,
+          "resolve_latency_ms": 0.28
         },
         {
           "guest": "EchoFox",
           "side": "B",
           "amount_ckb": 20,
-          "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
+          "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
           "transitions": [
             {
               "status": "Open",
-              "at": "2026-12-18T15:47:04.181Z"
+              "at": "2026-12-18T21:16:11.247Z"
             },
             {
               "status": "Received",
-              "at": "2026-12-18T15:47:04.181Z"
+              "at": "2026-12-18T21:16:11.247Z"
             },
             {
               "status": "Cancelled",
-              "at": "2026-12-18T15:47:34.203Z"
+              "at": "2026-12-18T21:16:41.271Z"
             }
           ],
           "final_status": "Cancelled",
           "payer_payment": "Failed",
           "outcome": "returned (tie)",
           "preimage": null,
-          "hold_latency_ms": 0.17,
-          "resolve_latency_ms": 0.26
+          "hold_latency_ms": 0.08,
+          "resolve_latency_ms": 0.14
         },
         {
           "guest": "LunarKudu",
           "side": "B",
           "amount_ckb": 10,
-          "payment_hash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
+          "payment_hash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
           "transitions": [
             {
               "status": "Open",
-              "at": "2026-12-18T15:47:04.182Z"
+              "at": "2026-12-18T21:16:11.249Z"
             },
             {
               "status": "Received",
-              "at": "2026-12-18T15:47:04.182Z"
+              "at": "2026-12-18T21:16:11.249Z"
             },
             {
               "status": "Cancelled",
-              "at": "2026-12-18T15:47:04.184Z"
+              "at": "2026-12-18T21:16:11.251Z"
             }
           ],
           "final_status": "Cancelled",
@@ -318,33 +318,33 @@
           "outcome": "returned (changed)",
           "preimage": null,
           "hold_latency_ms": 0.1,
-          "resolve_latency_ms": 0.03
+          "resolve_latency_ms": 0.05
         },
         {
           "guest": "LunarKudu",
           "side": "A",
           "amount_ckb": 10,
-          "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
+          "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
           "transitions": [
             {
               "status": "Open",
-              "at": "2026-12-18T15:47:04.184Z"
+              "at": "2026-12-18T21:16:11.251Z"
             },
             {
               "status": "Received",
-              "at": "2026-12-18T15:47:04.184Z"
+              "at": "2026-12-18T21:16:11.251Z"
             },
             {
               "status": "Cancelled",
-              "at": "2026-12-18T15:47:34.203Z"
+              "at": "2026-12-18T21:16:41.271Z"
             }
           ],
           "final_status": "Cancelled",
           "payer_payment": "Failed",
           "outcome": "returned (tie)",
           "preimage": null,
-          "hold_latency_ms": 0.09,
-          "resolve_latency_ms": 0.24
+          "hold_latency_ms": 0.08,
+          "resolve_latency_ms": 0.13
         }
       ]
     },
@@ -368,8 +368,8 @@
         "settled": 0,
         "cancelled": 2,
         "failed": 0,
-        "totalMs": 0.37,
-        "at": "2026-12-18T15:47:54.230Z",
+        "totalMs": 0.23,
+        "at": "2026-12-18T21:17:01.298Z",
         "settledShannons": "0",
         "refundedShannons": "2000000000"
       },
@@ -378,70 +378,70 @@
           "guest": "BassOwl",
           "side": "A",
           "amount_ckb": 10,
-          "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
+          "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
           "transitions": [
             {
               "status": "Open",
-              "at": "2026-12-18T15:47:34.237Z"
+              "at": "2026-12-18T21:16:41.501Z"
             },
             {
               "status": "Received",
-              "at": "2026-12-18T15:47:34.237Z"
+              "at": "2026-12-18T21:16:41.501Z"
             },
             {
               "status": "Cancelled",
-              "at": "2026-12-18T15:47:54.230Z"
+              "at": "2026-12-18T21:17:01.298Z"
             }
           ],
           "final_status": "Cancelled",
           "payer_payment": "Failed",
           "outcome": "returned (tie)",
           "preimage": null,
-          "hold_latency_ms": 0.31,
-          "resolve_latency_ms": 0.31
+          "hold_latency_ms": 0.22,
+          "resolve_latency_ms": 0.2
         },
         {
           "guest": "EchoFox",
           "side": "B",
           "amount_ckb": 10,
-          "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+          "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
           "transitions": [
             {
               "status": "Open",
-              "at": "2026-12-18T15:47:34.240Z"
+              "at": "2026-12-18T21:16:41.506Z"
             },
             {
               "status": "Received",
-              "at": "2026-12-18T15:47:34.240Z"
+              "at": "2026-12-18T21:16:41.506Z"
             },
             {
               "status": "Cancelled",
-              "at": "2026-12-18T15:47:54.230Z"
+              "at": "2026-12-18T21:17:01.298Z"
             }
           ],
           "final_status": "Cancelled",
           "payer_payment": "Failed",
           "outcome": "returned (tie)",
           "preimage": null,
-          "hold_latency_ms": 0.23,
-          "resolve_latency_ms": 0.17
+          "hold_latency_ms": 0.14,
+          "resolve_latency_ms": 0.1
         }
       ]
     }
   ],
   "steps": [
     {
-      "t_ms": 20,
+      "t_ms": 19,
       "step": "mode",
       "request": {
         "method": "GET",
         "path": "/api/mode"
       },
       "status": 200,
-      "ms": 19.61
+      "ms": 18.81
     },
     {
-      "t_ms": 25,
+      "t_ms": 23,
       "step": "host creates room",
       "request": {
         "method": "POST",
@@ -449,66 +449,66 @@
         "body": {}
       },
       "status": 201,
-      "ms": 4.44
+      "ms": 3.55
     },
     {
-      "t_ms": 28,
+      "t_ms": 26,
       "step": "NeonLynx joins",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/guests",
+        "path": "/api/rooms/99JS/guests",
         "body": {
           "nickname": "NeonLynx"
         }
       },
       "status": 201,
-      "ms": 3.66
+      "ms": 2.69
     },
     {
-      "t_ms": 31,
+      "t_ms": 27,
       "step": "BassOwl joins",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/guests",
+        "path": "/api/rooms/99JS/guests",
         "body": {
           "nickname": "BassOwl"
         }
       },
       "status": 201,
-      "ms": 2.31
+      "ms": 1.73
     },
     {
-      "t_ms": 33,
+      "t_ms": 29,
       "step": "EchoFox joins",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/guests",
+        "path": "/api/rooms/99JS/guests",
         "body": {
           "nickname": "EchoFox"
         }
       },
       "status": 201,
-      "ms": 2.25
+      "ms": 1.29
     },
     {
-      "t_ms": 35,
+      "t_ms": 30,
       "step": "LunarKudu joins",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/guests",
+        "path": "/api/rooms/99JS/guests",
         "body": {
           "nickname": "LunarKudu"
         }
       },
       "status": 201,
-      "ms": 2.03
+      "ms": 1.07
     },
     {
-      "t_ms": 46,
+      "t_ms": 40,
       "step": "host starts round 1",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/rounds",
+        "path": "/api/rooms/99JS/rounds",
         "body": {
           "songA": {
             "id": "yt:421w1j87fEM"
@@ -520,128 +520,128 @@
         }
       },
       "status": 201,
-      "ms": 10.9
+      "ms": 9.82
     },
     {
-      "t_ms": 53,
+      "t_ms": 44,
       "step": "NeonLynx backs A with 10 CKB",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
+        "path": "/api/rooms/99JS/vote",
         "body": {
-          "guestId": "f937f262",
-          "token": "5ea7d7981841a3b61b60e407d3f79faa",
+          "guestId": "939b0fa1",
+          "token": "60359c78ea6312ddceb6c5dcccb972f2",
           "side": "A",
           "amountCkb": 10
         }
       },
       "status": 200,
-      "ms": 7.19
+      "ms": 4.06
     },
     {
-      "t_ms": 55,
-      "step": "BassOwl backs A with 20 CKB",
-      "request": {
-        "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
-        "body": {
-          "guestId": "4089d4c8",
-          "token": "006f584b087aa583db53015df64d3315",
-          "side": "A",
-          "amountCkb": 20
-        }
-      },
-      "status": 200,
-      "ms": 8.68
-    },
-    {
-      "t_ms": 58,
+      "t_ms": 45,
       "step": "EchoFox backs B with 15 CKB",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
+        "path": "/api/rooms/99JS/vote",
         "body": {
-          "guestId": "1c804907",
-          "token": "f095781b3007c143892b1b4f52d931cc",
+          "guestId": "ad570599",
+          "token": "692c7bc62a29cc55147b4cb93b2803d5",
           "side": "B",
           "amountCkb": 15
         }
       },
       "status": 200,
-      "ms": 11.54
+      "ms": 5.25
     },
     {
-      "t_ms": 58,
+      "t_ms": 46,
+      "step": "BassOwl backs A with 20 CKB",
+      "request": {
+        "method": "POST",
+        "path": "/api/rooms/99JS/vote",
+        "body": {
+          "guestId": "d1966dd2",
+          "token": "785c99e110aa8edd4fd07f0c712eeffa",
+          "side": "A",
+          "amountCkb": 20
+        }
+      },
+      "status": 200,
+      "ms": 5.54
+    },
+    {
+      "t_ms": 46,
       "step": "LunarKudu backs B with 10 CKB",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
+        "path": "/api/rooms/99JS/vote",
         "body": {
-          "guestId": "8c068a0f",
-          "token": "d045fefec490d2f68f69c35e43138081",
+          "guestId": "37f4b21b",
+          "token": "6cbd3fbc567f6466b435538175b8d6d2",
           "side": "B",
           "amountCkb": 10
         }
       },
       "status": 200,
-      "ms": 11.47
+      "ms": 5.3
     },
     {
-      "t_ms": 30317,
+      "t_ms": 30289,
       "step": "server timer resolved round 1 at t = 0",
       "request": {
         "method": "GET",
-        "path": "/api/rooms/4NAS"
+        "path": "/api/rooms/99JS"
       },
       "status": 200,
       "ms": 0
     },
     {
-      "t_ms": 30329,
+      "t_ms": 30300,
       "step": "verify NeonLynx's receipt",
       "request": {
         "method": "GET",
-        "path": "/api/verify?payment_hash=0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2"
+        "path": "/api/verify?payment_hash=0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a"
       },
       "status": 200,
-      "ms": 7.14
+      "ms": 6.28
     },
     {
-      "t_ms": 30334,
-      "step": "verify BassOwl's receipt",
-      "request": {
-        "method": "GET",
-        "path": "/api/verify?payment_hash=0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8"
-      },
-      "status": 200,
-      "ms": 3.9
-    },
-    {
-      "t_ms": 30336,
+      "t_ms": 30303,
       "step": "verify EchoFox's receipt",
       "request": {
         "method": "GET",
-        "path": "/api/verify?payment_hash=0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0"
+        "path": "/api/verify?payment_hash=0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1"
       },
       "status": 200,
-      "ms": 2.07
+      "ms": 2.28
     },
     {
-      "t_ms": 30338,
+      "t_ms": 30305,
+      "step": "verify BassOwl's receipt",
+      "request": {
+        "method": "GET",
+        "path": "/api/verify?payment_hash=0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77"
+      },
+      "status": 200,
+      "ms": 1.67
+    },
+    {
+      "t_ms": 30307,
       "step": "verify LunarKudu's receipt",
       "request": {
         "method": "GET",
-        "path": "/api/verify?payment_hash=0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e"
+        "path": "/api/verify?payment_hash=0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1"
       },
       "status": 200,
-      "ms": 1.54
+      "ms": 2.06
     },
     {
-      "t_ms": 30341,
+      "t_ms": 30309,
       "step": "host starts round 2",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/rounds",
+        "path": "/api/rooms/99JS/rounds",
         "body": {
           "songA": {
             "id": "yt:jipQpjUA_o8"
@@ -653,137 +653,137 @@
         }
       },
       "status": 201,
-      "ms": 2.65
+      "ms": 1.89
     },
     {
-      "t_ms": 30342,
+      "t_ms": 30310,
       "step": "NeonLynx backs A with 10 CKB",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
+        "path": "/api/rooms/99JS/vote",
         "body": {
-          "guestId": "f937f262",
-          "token": "5ea7d7981841a3b61b60e407d3f79faa",
+          "guestId": "939b0fa1",
+          "token": "60359c78ea6312ddceb6c5dcccb972f2",
           "side": "A",
           "amountCkb": 10
         }
       },
       "status": 200,
-      "ms": 1.99
+      "ms": 1.74
     },
     {
-      "t_ms": 30344,
+      "t_ms": 30312,
       "step": "EchoFox backs B with 20 CKB",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
+        "path": "/api/rooms/99JS/vote",
         "body": {
-          "guestId": "1c804907",
-          "token": "f095781b3007c143892b1b4f52d931cc",
+          "guestId": "ad570599",
+          "token": "692c7bc62a29cc55147b4cb93b2803d5",
           "side": "B",
           "amountCkb": 20
         }
       },
       "status": 200,
-      "ms": 1.83
+      "ms": 1.28
     },
     {
-      "t_ms": 30347,
+      "t_ms": 30314,
       "step": "LunarKudu backs B with 10 CKB",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
+        "path": "/api/rooms/99JS/vote",
         "body": {
-          "guestId": "8c068a0f",
-          "token": "d045fefec490d2f68f69c35e43138081",
+          "guestId": "37f4b21b",
+          "token": "6cbd3fbc567f6466b435538175b8d6d2",
           "side": "B",
           "amountCkb": 10
         }
       },
       "status": 200,
-      "ms": 2.19
+      "ms": 2.06
     },
     {
-      "t_ms": 30348,
+      "t_ms": 30316,
       "step": "LunarKudu backs A with 10 CKB",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
+        "path": "/api/rooms/99JS/vote",
         "body": {
-          "guestId": "8c068a0f",
-          "token": "d045fefec490d2f68f69c35e43138081",
+          "guestId": "37f4b21b",
+          "token": "6cbd3fbc567f6466b435538175b8d6d2",
           "side": "A",
           "amountCkb": 10
         }
       },
       "status": 200,
-      "ms": 1.47
+      "ms": 2.2
     },
     {
-      "t_ms": 60401,
+      "t_ms": 60568,
       "step": "BassOwl backs A with 10 CKB",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
+        "path": "/api/rooms/99JS/vote",
         "body": {
-          "guestId": "4089d4c8",
-          "token": "006f584b087aa583db53015df64d3315",
+          "guestId": "d1966dd2",
+          "token": "785c99e110aa8edd4fd07f0c712eeffa",
           "side": "A",
           "amountCkb": 10
         }
       },
       "status": 200,
-      "ms": 4.47
+      "ms": 6.35
     },
     {
-      "t_ms": 60405,
+      "t_ms": 60571,
       "step": "EchoFox backs B with 10 CKB",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/vote",
+        "path": "/api/rooms/99JS/vote",
         "body": {
-          "guestId": "1c804907",
-          "token": "f095781b3007c143892b1b4f52d931cc",
+          "guestId": "ad570599",
+          "token": "692c7bc62a29cc55147b4cb93b2803d5",
           "side": "B",
           "amountCkb": 10
         }
       },
       "status": 200,
-      "ms": 3.62
+      "ms": 3.75
     },
     {
-      "t_ms": 80426,
+      "t_ms": 80557,
       "step": "host picks Song B",
       "request": {
         "method": "POST",
-        "path": "/api/rooms/4NAS/resolve",
+        "path": "/api/rooms/99JS/resolve",
         "body": {
           "round": 3,
           "pick": "B"
         }
       },
       "status": 200,
-      "ms": 5.96
+      "ms": 5.56
     },
     {
-      "t_ms": 80432,
+      "t_ms": 80568,
       "step": "fetch inspector log",
       "request": {
         "method": "GET",
-        "path": "/api/rooms/4NAS/rpc-log"
+        "path": "/api/rooms/99JS/rpc-log"
       },
       "status": 200,
-      "ms": 4.39
+      "ms": 6.73
     }
   ],
   "rpc_log": [
     {
       "mode": "sandbox",
       "kind": "note",
-      "text": "Simulated host node ready (pubkey 026f3d27edb0…). Sandbox — simulated Fiber node (fnn v0.10.1 schema)",
+      "text": "Simulated host node ready (pubkey 02561e0907e7…). Sandbox — simulated Fiber node (fnn v0.10.1 schema)",
       "seq": 1,
-      "at": "2026-12-18T15:46:33.861Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.958Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -794,9 +794,9 @@
       "result": {
         "version": "0.10.1-sandbox",
         "commit_hash": "sandbox",
-        "pubkey": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e",
+        "pubkey": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a",
         "features": [],
-        "node_name": "AuxDuel sandbox host 4NAS (simulated)",
+        "node_name": "AuxDuel sandbox host 99JS (simulated)",
         "addresses": [],
         "chain_hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "open_channel_auto_accept_min_ckb_funding_amount": "0xba43b7400",
@@ -813,57 +813,57 @@
       "latencyMs": 0.07,
       "ok": true,
       "seq": 2,
-      "at": "2026-12-18T15:46:33.861Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.958Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
       "text": "NeonLynx joined with a 500 CKB venue voucher · simulated channel guest⇄host opened",
       "seq": 3,
-      "at": "2026-12-18T15:46:33.864Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.961Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
       "text": "BassOwl joined with a 500 CKB venue voucher · simulated channel guest⇄host opened",
       "seq": 4,
-      "at": "2026-12-18T15:46:33.867Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.963Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
       "text": "EchoFox joined with a 500 CKB venue voucher · simulated channel guest⇄host opened",
       "seq": 5,
-      "at": "2026-12-18T15:46:33.869Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.964Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
       "text": "LunarKudu joined with a 500 CKB venue voucher · simulated channel guest⇄host opened",
       "seq": 6,
-      "at": "2026-12-18T15:46:33.871Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.965Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
-      "text": "Round 1 started: A \"Last Last\" vs B \"Water\" · 30 s · vote 10 CKB",
+      "text": "Round 1 started: A \"Last Last\" vs B \"Water\" · 30 s · vote 10 CKB · most CKB backed wins",
       "seq": 7,
-      "at": "2026-12-18T15:46:33.881Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.975Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
-      "text": "NeonLynx backs Song A with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0xab6651…32c2 (preimage hidden until settle)",
-      "paymentHash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+      "text": "NeonLynx backs Song A with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x3e42ca…186a (preimage hidden until settle)",
+      "paymentHash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
       "seq": 8,
-      "at": "2026-12-18T15:46:33.886Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.978Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -874,24 +874,24 @@
         {
           "amount": "0x3b9aca00",
           "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 1: back Song A (Last Last)",
+          "description": "AuxDuel room 99JS round 1: back Song A (Last Last)",
           "expiry": "0x258",
-          "payment_hash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+          "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
           "hash_algorithm": "sha256"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox1ab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+        "invoice_address": "fibt1000000000sandbox13e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x3b9aca00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d5671f",
-            "payment_hash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+            "timestamp": "0x1a28b02b832",
+            "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 1: back Song A (Last Last)"
+                "description": "AuxDuel room 99JS round 1: back Song A (Last Last)"
               },
               {
                 "expiry_time": "0x258"
@@ -903,18 +903,18 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         }
       },
-      "latencyMs": 0.12,
+      "latencyMs": 0.11,
       "ok": true,
-      "paymentHash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+      "paymentHash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
       "seq": 9,
-      "at": "2026-12-18T15:46:33.887Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.978Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -923,26 +923,26 @@
       "method": "send_payment",
       "params": [
         {
-          "invoice": "fibt1000000000sandbox1ab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2"
+          "invoice": "fibt1000000000sandbox13e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a"
         }
       ],
       "result": {
-        "payment_hash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+        "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
         "payment_preimage": null,
         "status": "Inflight",
-        "created_at": "0x1a289d5671f",
-        "last_updated_at": "0x1a289d5671f",
+        "created_at": "0x1a28b02b832",
+        "last_updated_at": "0x1a28b02b832",
         "failed_error": null,
         "fee": "0x0",
         "custom_records": null,
         "routers": []
       },
-      "latencyMs": 0.06,
+      "latencyMs": 0.07,
       "ok": true,
-      "paymentHash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+      "paymentHash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
       "seq": 10,
-      "at": "2026-12-18T15:46:33.887Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.978Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -951,21 +951,21 @@
       "method": "get_invoice",
       "params": [
         {
-          "payment_hash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2"
+          "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox1ab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+        "invoice_address": "fibt1000000000sandbox13e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x3b9aca00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d5671f",
-            "payment_hash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+            "timestamp": "0x1a28b02b832",
+            "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 1: back Song A (Last Last)"
+                "description": "AuxDuel room 99JS round 1: back Song A (Last Last)"
               },
               {
                 "expiry_time": "0x258"
@@ -977,163 +977,28 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         },
         "status": "Received"
-      },
-      "latencyMs": 0.05,
-      "ok": true,
-      "paymentHash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
-      "seq": 11,
-      "at": "2026-12-18T15:46:33.887Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "BassOwl backs Song A with 20 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0xbceaa0…e5b8 (preimage hidden until settle)",
-      "paymentHash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-      "seq": 12,
-      "at": "2026-12-18T15:46:33.889Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "new_invoice",
-      "params": [
-        {
-          "amount": "0x77359400",
-          "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 1: back Song A (Last Last)",
-          "expiry": "0x258",
-          "payment_hash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-          "hash_algorithm": "sha256"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt2000000000sandbox1bceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x77359400",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d56721",
-            "payment_hash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 1: back Song A (Last Last)"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        }
       },
       "latencyMs": 0.04,
       "ok": true,
-      "paymentHash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-      "seq": 13,
-      "at": "2026-12-18T15:46:33.889Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:BassOwl",
-      "method": "send_payment",
-      "params": [
-        {
-          "invoice": "fibt2000000000sandbox1bceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8"
-        }
-      ],
-      "result": {
-        "payment_hash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-        "payment_preimage": null,
-        "status": "Inflight",
-        "created_at": "0x1a289d56721",
-        "last_updated_at": "0x1a289d56721",
-        "failed_error": null,
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.01,
-      "ok": true,
-      "paymentHash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-      "seq": 14,
-      "at": "2026-12-18T15:46:33.889Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "get_invoice",
-      "params": [
-        {
-          "payment_hash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt2000000000sandbox1bceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x77359400",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d56721",
-            "payment_hash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 1: back Song A (Last Last)"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        },
-        "status": "Received"
-      },
-      "latencyMs": 0.01,
-      "ok": true,
-      "paymentHash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-      "seq": 15,
-      "at": "2026-12-18T15:46:33.889Z",
-      "scope": "4NAS"
+      "paymentHash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
+      "seq": 11,
+      "at": "2026-12-18T21:15:40.978Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
-      "text": "EchoFox backs Song B with 15 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x8912ab…b2d0 (preimage hidden until settle)",
-      "paymentHash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
-      "seq": 16,
-      "at": "2026-12-18T15:46:33.890Z",
-      "scope": "4NAS"
+      "text": "EchoFox backs Song B with 15 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x1f4ea0…7cc1 (preimage hidden until settle)",
+      "paymentHash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
+      "seq": 12,
+      "at": "2026-12-18T21:15:40.979Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1144,24 +1009,24 @@
         {
           "amount": "0x59682f00",
           "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 1: back Song B (Water)",
+          "description": "AuxDuel room 99JS round 1: back Song B (Water)",
           "expiry": "0x258",
-          "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+          "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
           "hash_algorithm": "sha256"
         }
       ],
       "result": {
-        "invoice_address": "fibt1500000000sandbox18912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+        "invoice_address": "fibt1500000000sandbox11f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x59682f00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d56722",
-            "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+            "timestamp": "0x1a28b02b833",
+            "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 1: back Song B (Water)"
+                "description": "AuxDuel room 99JS round 1: back Song B (Water)"
               },
               {
                 "expiry_time": "0x258"
@@ -1173,18 +1038,18 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         }
       },
-      "latencyMs": 0.02,
+      "latencyMs": 0.03,
       "ok": true,
-      "paymentHash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
-      "seq": 17,
-      "at": "2026-12-18T15:46:33.890Z",
-      "scope": "4NAS"
+      "paymentHash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
+      "seq": 13,
+      "at": "2026-12-18T21:15:40.979Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1193,15 +1058,15 @@
       "method": "send_payment",
       "params": [
         {
-          "invoice": "fibt1500000000sandbox18912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0"
+          "invoice": "fibt1500000000sandbox11f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1"
         }
       ],
       "result": {
-        "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+        "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
         "payment_preimage": null,
         "status": "Inflight",
-        "created_at": "0x1a289d56722",
-        "last_updated_at": "0x1a289d56722",
+        "created_at": "0x1a28b02b833",
+        "last_updated_at": "0x1a28b02b833",
         "failed_error": null,
         "fee": "0x0",
         "custom_records": null,
@@ -1209,10 +1074,10 @@
       },
       "latencyMs": 0.01,
       "ok": true,
-      "paymentHash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
-      "seq": 18,
-      "at": "2026-12-18T15:46:33.890Z",
-      "scope": "4NAS"
+      "paymentHash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
+      "seq": 14,
+      "at": "2026-12-18T21:15:40.979Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1221,21 +1086,21 @@
       "method": "get_invoice",
       "params": [
         {
-          "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0"
+          "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1"
         }
       ],
       "result": {
-        "invoice_address": "fibt1500000000sandbox18912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+        "invoice_address": "fibt1500000000sandbox11f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x59682f00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d56722",
-            "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+            "timestamp": "0x1a28b02b833",
+            "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 1: back Song B (Water)"
+                "description": "AuxDuel room 99JS round 1: back Song B (Water)"
               },
               {
                 "expiry_time": "0x258"
@@ -1247,7 +1112,7 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
@@ -1256,19 +1121,154 @@
       },
       "latencyMs": 0.01,
       "ok": true,
-      "paymentHash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
-      "seq": 19,
-      "at": "2026-12-18T15:46:33.890Z",
-      "scope": "4NAS"
+      "paymentHash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
+      "seq": 15,
+      "at": "2026-12-18T21:15:40.979Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
-      "text": "LunarKudu backs Song B with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x08e35c…c25e (preimage hidden until settle)",
-      "paymentHash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+      "text": "BassOwl backs Song A with 20 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0xad252e…2d77 (preimage hidden until settle)",
+      "paymentHash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+      "seq": 16,
+      "at": "2026-12-18T21:15:40.980Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "new_invoice",
+      "params": [
+        {
+          "amount": "0x77359400",
+          "currency": "Fibt",
+          "description": "AuxDuel room 99JS round 1: back Song A (Last Last)",
+          "expiry": "0x258",
+          "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+          "hash_algorithm": "sha256"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt2000000000sandbox1ad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x77359400",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b02b834",
+            "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 1: back Song A (Last Last)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        }
+      },
+      "latencyMs": 0.02,
+      "ok": true,
+      "paymentHash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+      "seq": 17,
+      "at": "2026-12-18T21:15:40.980Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:BassOwl",
+      "method": "send_payment",
+      "params": [
+        {
+          "invoice": "fibt2000000000sandbox1ad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77"
+        }
+      ],
+      "result": {
+        "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+        "payment_preimage": null,
+        "status": "Inflight",
+        "created_at": "0x1a28b02b834",
+        "last_updated_at": "0x1a28b02b834",
+        "failed_error": null,
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.01,
+      "ok": true,
+      "paymentHash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+      "seq": 18,
+      "at": "2026-12-18T21:15:40.980Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "get_invoice",
+      "params": [
+        {
+          "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt2000000000sandbox1ad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x77359400",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b02b834",
+            "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 1: back Song A (Last Last)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Received"
+      },
+      "latencyMs": 0.01,
+      "ok": true,
+      "paymentHash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+      "seq": 19,
+      "at": "2026-12-18T21:15:40.980Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "LunarKudu backs Song B with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x25c2c2…b0b1 (preimage hidden until settle)",
+      "paymentHash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
       "seq": 20,
-      "at": "2026-12-18T15:46:33.891Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.981Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1279,24 +1279,24 @@
         {
           "amount": "0x3b9aca00",
           "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 1: back Song B (Water)",
+          "description": "AuxDuel room 99JS round 1: back Song B (Water)",
           "expiry": "0x258",
-          "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+          "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
           "hash_algorithm": "sha256"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox108e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+        "invoice_address": "fibt1000000000sandbox125c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x3b9aca00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d56723",
-            "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+            "timestamp": "0x1a28b02b835",
+            "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 1: back Song B (Water)"
+                "description": "AuxDuel room 99JS round 1: back Song B (Water)"
               },
               {
                 "expiry_time": "0x258"
@@ -1308,18 +1308,18 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         }
       },
-      "latencyMs": 0.02,
+      "latencyMs": 0.01,
       "ok": true,
-      "paymentHash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+      "paymentHash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
       "seq": 21,
-      "at": "2026-12-18T15:46:33.891Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.981Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1328,15 +1328,15 @@
       "method": "send_payment",
       "params": [
         {
-          "invoice": "fibt1000000000sandbox108e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e"
+          "invoice": "fibt1000000000sandbox125c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1"
         }
       ],
       "result": {
-        "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+        "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
         "payment_preimage": null,
         "status": "Inflight",
-        "created_at": "0x1a289d56723",
-        "last_updated_at": "0x1a289d56723",
+        "created_at": "0x1a28b02b835",
+        "last_updated_at": "0x1a28b02b835",
         "failed_error": null,
         "fee": "0x0",
         "custom_records": null,
@@ -1344,10 +1344,10 @@
       },
       "latencyMs": 0.01,
       "ok": true,
-      "paymentHash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+      "paymentHash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
       "seq": 22,
-      "at": "2026-12-18T15:46:33.891Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.981Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1356,21 +1356,21 @@
       "method": "get_invoice",
       "params": [
         {
-          "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e"
+          "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox108e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+        "invoice_address": "fibt1000000000sandbox125c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x3b9aca00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d56723",
-            "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+            "timestamp": "0x1a28b02b835",
+            "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 1: back Song B (Water)"
+                "description": "AuxDuel room 99JS round 1: back Song B (Water)"
               },
               {
                 "expiry_time": "0x258"
@@ -1382,27 +1382,27 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         },
         "status": "Received"
       },
-      "latencyMs": 0.01,
+      "latencyMs": 0,
       "ok": true,
-      "paymentHash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+      "paymentHash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
       "seq": 23,
-      "at": "2026-12-18T15:46:33.891Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:15:40.981Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
       "text": "t = 0 (timer) · Song A 30 CKB from 2 · Song B 25 CKB from 2 · Song A wins",
       "seq": 24,
-      "at": "2026-12-18T15:47:03.892Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:16:10.993Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1411,36 +1411,17 @@
       "method": "settle_invoice",
       "params": [
         {
-          "payment_hash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
-          "payment_preimage": "0x49a7d3bf47f9c2006b392f105c6ad6b2575593c7039b124c48360ddfd2a790cc"
+          "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
+          "payment_preimage": "0x97238f09d33cd2daaf95d253fa04d92238cd8704a540785562074b63a8b76fba"
         }
       ],
       "result": {},
-      "latencyMs": 1.47,
+      "latencyMs": 0.33,
       "ok": true,
-      "paymentHash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+      "paymentHash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
       "seq": 25,
-      "at": "2026-12-18T15:47:03.893Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "settle_invoice",
-      "params": [
-        {
-          "payment_hash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-          "payment_preimage": "0x3308b31a4086e94ae51153cdcc214230940448fc22b93c446389fd6493fdb922"
-        }
-      ],
-      "result": {},
-      "latencyMs": 0.45,
-      "ok": true,
-      "paymentHash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-      "seq": 26,
-      "at": "2026-12-18T15:47:03.893Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1449,21 +1430,21 @@
       "method": "cancel_invoice",
       "params": [
         {
-          "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0"
+          "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1"
         }
       ],
       "result": {
-        "invoice_address": "fibt1500000000sandbox18912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+        "invoice_address": "fibt1500000000sandbox11f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x59682f00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d56722",
-            "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+            "timestamp": "0x1a28b02b833",
+            "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 1: back Song B (Water)"
+                "description": "AuxDuel room 99JS round 1: back Song B (Water)"
               },
               {
                 "expiry_time": "0x258"
@@ -1475,19 +1456,38 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         },
         "status": "Cancelled"
       },
-      "latencyMs": 0.22,
+      "latencyMs": 0.19,
       "ok": true,
-      "paymentHash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+      "paymentHash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
+      "seq": 26,
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "settle_invoice",
+      "params": [
+        {
+          "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+          "payment_preimage": "0x876526b5c2e7fe553ebe7db801f07ec1311d7acade8b6fdc6a5738f62f1eb56e"
+        }
+      ],
+      "result": {},
+      "latencyMs": 0.14,
+      "ok": true,
+      "paymentHash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
       "seq": 27,
-      "at": "2026-12-18T15:47:03.893Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1496,21 +1496,21 @@
       "method": "cancel_invoice",
       "params": [
         {
-          "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e"
+          "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox108e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+        "invoice_address": "fibt1000000000sandbox125c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x3b9aca00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d56723",
-            "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+            "timestamp": "0x1a28b02b835",
+            "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 1: back Song B (Water)"
+                "description": "AuxDuel room 99JS round 1: back Song B (Water)"
               },
               {
                 "expiry_time": "0x258"
@@ -1522,49 +1522,49 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         },
         "status": "Cancelled"
       },
-      "latencyMs": 0.11,
+      "latencyMs": 0.08,
       "ok": true,
-      "paymentHash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
+      "paymentHash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
       "seq": 28,
-      "at": "2026-12-18T15:47:03.893Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "verify",
-      "paymentHash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+      "paymentHash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
       "ok": true,
-      "text": "preimage revealed 0x49a7d3…90cc · verified: sha256(preimage) = payment_hash ✓",
+      "text": "preimage revealed 0x97238f…6fba · verified: sha256(preimage) = payment_hash ✓",
       "seq": 29,
-      "at": "2026-12-18T15:47:03.894Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "verify",
-      "paymentHash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
+      "paymentHash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
       "ok": true,
-      "text": "preimage revealed 0x3308b3…b922 · verified: sha256(preimage) = payment_hash ✓",
+      "text": "preimage revealed 0x876526…b56e · verified: sha256(preimage) = payment_hash ✓",
       "seq": 30,
-      "at": "2026-12-18T15:47:03.894Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "batch",
       "ok": true,
-      "latencyMs": 2.1,
-      "text": "Batch at t = 0: 2 settled, 2 cancelled, total 2.1 ms",
+      "latencyMs": 0.56,
+      "text": "Batch at t = 0: 2 settled, 2 cancelled, total 0.56 ms",
       "seq": 31,
-      "at": "2026-12-18T15:47:03.894Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1573,26 +1573,26 @@
       "method": "get_payment",
       "params": [
         {
-          "payment_hash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2"
+          "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a"
         }
       ],
       "result": {
-        "payment_hash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
-        "payment_preimage": "0x49a7d3bf47f9c2006b392f105c6ad6b2575593c7039b124c48360ddfd2a790cc",
+        "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
+        "payment_preimage": "0x97238f09d33cd2daaf95d253fa04d92238cd8704a540785562074b63a8b76fba",
         "status": "Success",
-        "created_at": "0x1a289d5671f",
-        "last_updated_at": "0x1a289d5dc55",
+        "created_at": "0x1a28b02b832",
+        "last_updated_at": "0x1a28b032d72",
         "failed_error": null,
         "fee": "0x0",
         "custom_records": null,
         "routers": []
       },
-      "latencyMs": 0.26,
+      "latencyMs": 0.06,
       "ok": true,
-      "paymentHash": "0xab66511068ca44ca2e17f0932e3fdc07e80b859e81714cab2e9781c1ec3632c2",
+      "paymentHash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
       "seq": 32,
-      "at": "2026-12-18T15:47:03.894Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1601,26 +1601,26 @@
       "method": "get_payment",
       "params": [
         {
-          "payment_hash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8"
+          "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77"
         }
       ],
       "result": {
-        "payment_hash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
-        "payment_preimage": "0x3308b31a4086e94ae51153cdcc214230940448fc22b93c446389fd6493fdb922",
+        "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+        "payment_preimage": "0x876526b5c2e7fe553ebe7db801f07ec1311d7acade8b6fdc6a5738f62f1eb56e",
         "status": "Success",
-        "created_at": "0x1a289d56721",
-        "last_updated_at": "0x1a289d5dc55",
+        "created_at": "0x1a28b02b834",
+        "last_updated_at": "0x1a28b032d72",
         "failed_error": null,
         "fee": "0x0",
         "custom_records": null,
         "routers": []
       },
-      "latencyMs": 0.24,
+      "latencyMs": 0.04,
       "ok": true,
-      "paymentHash": "0xbceaa0755e25f1212d58a4a7e265dfbc592542d56392faa51202fe8b3884e5b8",
+      "paymentHash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
       "seq": 33,
-      "at": "2026-12-18T15:47:03.894Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -1629,1011 +1629,15 @@
       "method": "get_payment",
       "params": [
         {
-          "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0"
+          "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1"
         }
       ],
       "result": {
-        "payment_hash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
+        "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
         "payment_preimage": null,
         "status": "Failed",
-        "created_at": "0x1a289d56722",
-        "last_updated_at": "0x1a289d5dc55",
-        "failed_error": "IncorrectOrUnknownPaymentDetails",
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.24,
-      "ok": true,
-      "paymentHash": "0x8912ab6043d4710d562abb42f95f9b596ad2e7a80db2b9d0efc58d8fdb82b2d0",
-      "seq": 34,
-      "at": "2026-12-18T15:47:03.894Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:LunarKudu",
-      "method": "get_payment",
-      "params": [
-        {
-          "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e"
-        }
-      ],
-      "result": {
-        "payment_hash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
-        "payment_preimage": null,
-        "status": "Failed",
-        "created_at": "0x1a289d56723",
-        "last_updated_at": "0x1a289d5dc55",
-        "failed_error": "IncorrectOrUnknownPaymentDetails",
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.22,
-      "ok": true,
-      "paymentHash": "0x08e35c263b80d8dfb4c9e075e4c3fb702b78f3e0a84c486a29a2c6c8e638c25e",
-      "seq": 35,
-      "at": "2026-12-18T15:47:03.895Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "list_channels",
-      "params": [
-        {}
-      ],
-      "result": {
-        "channels": [
-          {
-            "channel_id": "0xe2962939647cb3092bc6b97ed212fa385c117dc7797d002921f8f043a5835f5c",
-            "is_public": false,
-            "is_acceptor": true,
-            "is_one_way": false,
-            "channel_outpoint": null,
-            "pubkey": "038fb761ddb61a1e8a04e8543c48233b14312db7b32174bb62ff6d2758c73bc487",
-            "funding_udt_type_script": null,
-            "state": {
-              "state_name": "ChannelReady"
-            },
-            "local_balance": "0x3b9aca00",
-            "offered_tlc_balance": "0x0",
-            "remote_balance": "0xb68a0aa00",
-            "received_tlc_balance": "0x0",
-            "pending_tlcs": [],
-            "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d56708",
-            "enabled": true,
-            "tlc_expiry_delta": "0x5265c00",
-            "tlc_fee_proportional_millionths": "0x3e8",
-            "shutdown_transaction_hash": null,
-            "failure_detail": null
-          },
-          {
-            "channel_id": "0x69a400c434127cad60264b45fda8612d75409e1686d0f07b53b3998b09f533ee",
-            "is_public": false,
-            "is_acceptor": true,
-            "is_one_way": false,
-            "channel_outpoint": null,
-            "pubkey": "0258d0e0e58509cddadcdf9b850a2204bb8c4abb0b7fb80e812c53982085d91f80",
-            "funding_udt_type_script": null,
-            "state": {
-              "state_name": "ChannelReady"
-            },
-            "local_balance": "0x77359400",
-            "offered_tlc_balance": "0x0",
-            "remote_balance": "0xb2d05e000",
-            "received_tlc_balance": "0x0",
-            "pending_tlcs": [],
-            "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d5670b",
-            "enabled": true,
-            "tlc_expiry_delta": "0x5265c00",
-            "tlc_fee_proportional_millionths": "0x3e8",
-            "shutdown_transaction_hash": null,
-            "failure_detail": null
-          },
-          {
-            "channel_id": "0x1f956b89173e87e7456130b029f37b76528a8f5d54a33a5cf3e734cdd5814bd5",
-            "is_public": false,
-            "is_acceptor": true,
-            "is_one_way": false,
-            "channel_outpoint": null,
-            "pubkey": "030200b9c108cd92386ceb726bf74e669425ecd15aa63d5cf9a108025a754d4be3",
-            "funding_udt_type_script": null,
-            "state": {
-              "state_name": "ChannelReady"
-            },
-            "local_balance": "0x0",
-            "offered_tlc_balance": "0x0",
-            "remote_balance": "0xba43b7400",
-            "received_tlc_balance": "0x0",
-            "pending_tlcs": [],
-            "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d5670d",
-            "enabled": true,
-            "tlc_expiry_delta": "0x5265c00",
-            "tlc_fee_proportional_millionths": "0x3e8",
-            "shutdown_transaction_hash": null,
-            "failure_detail": null
-          },
-          {
-            "channel_id": "0x74edf1e594e0aaf9103ea7625d9e7ddacd6d9dfe8efaa32d7415afb546146f6f",
-            "is_public": false,
-            "is_acceptor": true,
-            "is_one_way": false,
-            "channel_outpoint": null,
-            "pubkey": "02dbcdba0ea11a91930dcebfa8c6a57b70d797e32c376cf49f20c872a1df0f2dd0",
-            "funding_udt_type_script": null,
-            "state": {
-              "state_name": "ChannelReady"
-            },
-            "local_balance": "0x0",
-            "offered_tlc_balance": "0x0",
-            "remote_balance": "0xba43b7400",
-            "received_tlc_balance": "0x0",
-            "pending_tlcs": [],
-            "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d5670f",
-            "enabled": true,
-            "tlc_expiry_delta": "0x5265c00",
-            "tlc_fee_proportional_millionths": "0x3e8",
-            "shutdown_transaction_hash": null,
-            "failure_detail": null
-          }
-        ]
-      },
-      "latencyMs": 0.29,
-      "ok": true,
-      "seq": 36,
-      "at": "2026-12-18T15:47:03.896Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "Round 2 started: A \"Essence (ft. Tems)\" vs B \"Calm Down\" · 30 s · vote 10 CKB",
-      "seq": 37,
-      "at": "2026-12-18T15:47:04.177Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "NeonLynx backs Song A with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x9e64d3…7945 (preimage hidden until settle)",
-      "paymentHash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-      "seq": 38,
-      "at": "2026-12-18T15:47:04.179Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "new_invoice",
-      "params": [
-        {
-          "amount": "0x3b9aca00",
-          "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 2: back Song A (Essence (ft. Tems))",
-          "expiry": "0x258",
-          "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-          "hash_algorithm": "sha256"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox19e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd73",
-            "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song A (Essence (ft. Tems))"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        }
-      },
-      "latencyMs": 0.07,
-      "ok": true,
-      "paymentHash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-      "seq": 39,
-      "at": "2026-12-18T15:47:04.179Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:NeonLynx",
-      "method": "send_payment",
-      "params": [
-        {
-          "invoice": "fibt1000000000sandbox19e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945"
-        }
-      ],
-      "result": {
-        "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-        "payment_preimage": null,
-        "status": "Inflight",
-        "created_at": "0x1a289d5dd73",
-        "last_updated_at": "0x1a289d5dd73",
-        "failed_error": null,
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.03,
-      "ok": true,
-      "paymentHash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-      "seq": 40,
-      "at": "2026-12-18T15:47:04.179Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "get_invoice",
-      "params": [
-        {
-          "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox19e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd73",
-            "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song A (Essence (ft. Tems))"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        },
-        "status": "Received"
-      },
-      "latencyMs": 0.01,
-      "ok": true,
-      "paymentHash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-      "seq": 41,
-      "at": "2026-12-18T15:47:04.179Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "EchoFox backs Song B with 20 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0xbd095f…ea44 (preimage hidden until settle)",
-      "paymentHash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-      "seq": 42,
-      "at": "2026-12-18T15:47:04.181Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "new_invoice",
-      "params": [
-        {
-          "amount": "0x77359400",
-          "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 2: back Song B (Calm Down)",
-          "expiry": "0x258",
-          "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-          "hash_algorithm": "sha256"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt2000000000sandbox1bd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x77359400",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd75",
-            "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song B (Calm Down)"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        }
-      },
-      "latencyMs": 0.07,
-      "ok": true,
-      "paymentHash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-      "seq": 43,
-      "at": "2026-12-18T15:47:04.181Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:EchoFox",
-      "method": "send_payment",
-      "params": [
-        {
-          "invoice": "fibt2000000000sandbox1bd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44"
-        }
-      ],
-      "result": {
-        "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-        "payment_preimage": null,
-        "status": "Inflight",
-        "created_at": "0x1a289d5dd75",
-        "last_updated_at": "0x1a289d5dd75",
-        "failed_error": null,
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.02,
-      "ok": true,
-      "paymentHash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-      "seq": 44,
-      "at": "2026-12-18T15:47:04.181Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "get_invoice",
-      "params": [
-        {
-          "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt2000000000sandbox1bd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x77359400",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd75",
-            "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song B (Calm Down)"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        },
-        "status": "Received"
-      },
-      "latencyMs": 0.01,
-      "ok": true,
-      "paymentHash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-      "seq": 45,
-      "at": "2026-12-18T15:47:04.181Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "LunarKudu backs Song B with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x1c55a2…30f4 (preimage hidden until settle)",
-      "paymentHash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-      "seq": 46,
-      "at": "2026-12-18T15:47:04.182Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "new_invoice",
-      "params": [
-        {
-          "amount": "0x3b9aca00",
-          "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 2: back Song B (Calm Down)",
-          "expiry": "0x258",
-          "payment_hash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-          "hash_algorithm": "sha256"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox11c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd76",
-            "payment_hash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song B (Calm Down)"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        }
-      },
-      "latencyMs": 0.02,
-      "ok": true,
-      "paymentHash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-      "seq": 47,
-      "at": "2026-12-18T15:47:04.182Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:LunarKudu",
-      "method": "send_payment",
-      "params": [
-        {
-          "invoice": "fibt1000000000sandbox11c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4"
-        }
-      ],
-      "result": {
-        "payment_hash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-        "payment_preimage": null,
-        "status": "Inflight",
-        "created_at": "0x1a289d5dd76",
-        "last_updated_at": "0x1a289d5dd76",
-        "failed_error": null,
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.01,
-      "ok": true,
-      "paymentHash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-      "seq": 48,
-      "at": "2026-12-18T15:47:04.182Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "get_invoice",
-      "params": [
-        {
-          "payment_hash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox11c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd76",
-            "payment_hash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song B (Calm Down)"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        },
-        "status": "Received"
-      },
-      "latencyMs": 0.02,
-      "ok": true,
-      "paymentHash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-      "seq": 49,
-      "at": "2026-12-18T15:47:04.182Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "cancel_invoice",
-      "params": [
-        {
-          "payment_hash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox11c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd76",
-            "payment_hash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song B (Calm Down)"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        },
-        "status": "Cancelled"
-      },
-      "latencyMs": 0.01,
-      "ok": true,
-      "paymentHash": "0x1c55a2a05ed7667e51f933f971beffd60f89863978a19b40a4c52056389030f4",
-      "seq": 50,
-      "at": "2026-12-18T15:47:04.184Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "LunarKudu backs Song A with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x82db81…713b (preimage hidden until settle)",
-      "paymentHash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-      "seq": 51,
-      "at": "2026-12-18T15:47:04.184Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "new_invoice",
-      "params": [
-        {
-          "amount": "0x3b9aca00",
-          "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 2: back Song A (Essence (ft. Tems))",
-          "expiry": "0x258",
-          "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-          "hash_algorithm": "sha256"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox182db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd78",
-            "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song A (Essence (ft. Tems))"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        }
-      },
-      "latencyMs": 0.02,
-      "ok": true,
-      "paymentHash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-      "seq": 52,
-      "at": "2026-12-18T15:47:04.184Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:LunarKudu",
-      "method": "send_payment",
-      "params": [
-        {
-          "invoice": "fibt1000000000sandbox182db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b"
-        }
-      ],
-      "result": {
-        "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-        "payment_preimage": null,
-        "status": "Inflight",
-        "created_at": "0x1a289d5dd78",
-        "last_updated_at": "0x1a289d5dd78",
-        "failed_error": null,
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.01,
-      "ok": true,
-      "paymentHash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-      "seq": 53,
-      "at": "2026-12-18T15:47:04.184Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "get_invoice",
-      "params": [
-        {
-          "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox182db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd78",
-            "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song A (Essence (ft. Tems))"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        },
-        "status": "Received"
-      },
-      "latencyMs": 0.01,
-      "ok": true,
-      "paymentHash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-      "seq": 54,
-      "at": "2026-12-18T15:47:04.184Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "t = 0 (timer) · Song A 20 CKB from 2 · Song B 20 CKB from 1 · tie",
-      "seq": 55,
-      "at": "2026-12-18T15:47:34.202Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "cancel_invoice",
-      "params": [
-        {
-          "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox19e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd73",
-            "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song A (Essence (ft. Tems))"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        },
-        "status": "Cancelled"
-      },
-      "latencyMs": 0.23,
-      "ok": true,
-      "paymentHash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-      "seq": 56,
-      "at": "2026-12-18T15:47:34.202Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "cancel_invoice",
-      "params": [
-        {
-          "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt2000000000sandbox1bd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x77359400",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd75",
-            "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song B (Calm Down)"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        },
-        "status": "Cancelled"
-      },
-      "latencyMs": 0.16,
-      "ok": true,
-      "paymentHash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-      "seq": 57,
-      "at": "2026-12-18T15:47:34.203Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
-      "method": "cancel_invoice",
-      "params": [
-        {
-          "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox182db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d5dd78",
-            "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 2: back Song A (Essence (ft. Tems))"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        },
-        "status": "Cancelled"
-      },
-      "latencyMs": 0.15,
-      "ok": true,
-      "paymentHash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-      "seq": 58,
-      "at": "2026-12-18T15:47:34.203Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "batch",
-      "ok": true,
-      "latencyMs": 0.52,
-      "text": "Batch at t = 0: 0 settled, 3 cancelled, total 0.52 ms",
-      "seq": 59,
-      "at": "2026-12-18T15:47:34.203Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "Round 3 (rematch of round 2) started: A \"Essence (ft. Tems)\" vs B \"Calm Down\" · 20 s · vote 10 CKB",
-      "seq": 60,
-      "at": "2026-12-18T15:47:34.203Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "Tie: every hold cancelled, nobody pays. Instant rematch: round 3",
-      "seq": 61,
-      "at": "2026-12-18T15:47:34.203Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:NeonLynx",
-      "method": "get_payment",
-      "params": [
-        {
-          "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945"
-        }
-      ],
-      "result": {
-        "payment_hash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-        "payment_preimage": null,
-        "status": "Failed",
-        "created_at": "0x1a289d5dd73",
-        "last_updated_at": "0x1a289d652ba",
-        "failed_error": "IncorrectOrUnknownPaymentDetails",
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.1,
-      "ok": true,
-      "paymentHash": "0x9e64d3c965ba87c253c7354ae1261bdd4281262b98a6c2b19f303e5a38637945",
-      "seq": 62,
-      "at": "2026-12-18T15:47:34.203Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:EchoFox",
-      "method": "get_payment",
-      "params": [
-        {
-          "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44"
-        }
-      ],
-      "result": {
-        "payment_hash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-        "payment_preimage": null,
-        "status": "Failed",
-        "created_at": "0x1a289d5dd75",
-        "last_updated_at": "0x1a289d652ba",
-        "failed_error": "IncorrectOrUnknownPaymentDetails",
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.06,
-      "ok": true,
-      "paymentHash": "0xbd095fad8daee40af805c3de069fc3ea76fe3f052fe4096ffd5c886c46eaea44",
-      "seq": 63,
-      "at": "2026-12-18T15:47:34.203Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:LunarKudu",
-      "method": "get_payment",
-      "params": [
-        {
-          "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b"
-        }
-      ],
-      "result": {
-        "payment_hash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-        "payment_preimage": null,
-        "status": "Failed",
-        "created_at": "0x1a289d5dd78",
-        "last_updated_at": "0x1a289d652ba",
+        "created_at": "0x1a28b02b833",
+        "last_updated_at": "0x1a28b032d72",
         "failed_error": "IncorrectOrUnknownPaymentDetails",
         "fee": "0x0",
         "custom_records": null,
@@ -2641,10 +1645,38 @@
       },
       "latencyMs": 0.05,
       "ok": true,
-      "paymentHash": "0x82db8110dee4d32710b22da853057edbba671ecfd03210a85307ce316815713b",
-      "seq": 64,
-      "at": "2026-12-18T15:47:34.203Z",
-      "scope": "4NAS"
+      "paymentHash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
+      "seq": 34,
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:LunarKudu",
+      "method": "get_payment",
+      "params": [
+        {
+          "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1"
+        }
+      ],
+      "result": {
+        "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
+        "payment_preimage": null,
+        "status": "Failed",
+        "created_at": "0x1a28b02b835",
+        "last_updated_at": "0x1a28b032d72",
+        "failed_error": "IncorrectOrUnknownPaymentDetails",
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.06,
+      "ok": true,
+      "paymentHash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
+      "seq": 35,
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -2657,12 +1689,12 @@
       "result": {
         "channels": [
           {
-            "channel_id": "0xe2962939647cb3092bc6b97ed212fa385c117dc7797d002921f8f043a5835f5c",
+            "channel_id": "0x59b3a67a6e312af512574be08b17eae94057d707bf62d13971be1c38e58f2209",
             "is_public": false,
             "is_acceptor": true,
             "is_one_way": false,
             "channel_outpoint": null,
-            "pubkey": "038fb761ddb61a1e8a04e8543c48233b14312db7b32174bb62ff6d2758c73bc487",
+            "pubkey": "03878ae2b654000e096b0a6f80aaf31ddc084d101fd515c4513cfe6e040095f52b",
             "funding_udt_type_script": null,
             "state": {
               "state_name": "ChannelReady"
@@ -2673,7 +1705,7 @@
             "received_tlc_balance": "0x0",
             "pending_tlcs": [],
             "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d56708",
+            "created_at": "0x1a28b02b821",
             "enabled": true,
             "tlc_expiry_delta": "0x5265c00",
             "tlc_fee_proportional_millionths": "0x3e8",
@@ -2681,12 +1713,12 @@
             "failure_detail": null
           },
           {
-            "channel_id": "0x69a400c434127cad60264b45fda8612d75409e1686d0f07b53b3998b09f533ee",
+            "channel_id": "0x7b591ce70a042a9e8074ffb5460c074f20668e006d406bddc2658eae1ba10ebc",
             "is_public": false,
             "is_acceptor": true,
             "is_one_way": false,
             "channel_outpoint": null,
-            "pubkey": "0258d0e0e58509cddadcdf9b850a2204bb8c4abb0b7fb80e812c53982085d91f80",
+            "pubkey": "0335a36e8dbb280606f2fbd26b1cb55bafed70f52f7ae7960dd5bc7d91bda66e33",
             "funding_udt_type_script": null,
             "state": {
               "state_name": "ChannelReady"
@@ -2697,7 +1729,7 @@
             "received_tlc_balance": "0x0",
             "pending_tlcs": [],
             "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d5670b",
+            "created_at": "0x1a28b02b823",
             "enabled": true,
             "tlc_expiry_delta": "0x5265c00",
             "tlc_fee_proportional_millionths": "0x3e8",
@@ -2705,12 +1737,12 @@
             "failure_detail": null
           },
           {
-            "channel_id": "0x1f956b89173e87e7456130b029f37b76528a8f5d54a33a5cf3e734cdd5814bd5",
+            "channel_id": "0x786ae3b4efb580d112e169ccf6f4a626ecb2b7407d9a3de7f564f530ddf7534c",
             "is_public": false,
             "is_acceptor": true,
             "is_one_way": false,
             "channel_outpoint": null,
-            "pubkey": "030200b9c108cd92386ceb726bf74e669425ecd15aa63d5cf9a108025a754d4be3",
+            "pubkey": "02efe773e17777e7be8677bcf21c9a3f4b2c6f435c1136d6f5253bae8508a0869b",
             "funding_udt_type_script": null,
             "state": {
               "state_name": "ChannelReady"
@@ -2721,7 +1753,7 @@
             "received_tlc_balance": "0x0",
             "pending_tlcs": [],
             "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d5670d",
+            "created_at": "0x1a28b02b824",
             "enabled": true,
             "tlc_expiry_delta": "0x5265c00",
             "tlc_fee_proportional_millionths": "0x3e8",
@@ -2729,12 +1761,12 @@
             "failure_detail": null
           },
           {
-            "channel_id": "0x74edf1e594e0aaf9103ea7625d9e7ddacd6d9dfe8efaa32d7415afb546146f6f",
+            "channel_id": "0xf47cb1ddbff6ab16b13a2d45af3e703977176d208f5d4608f48ec277505dbcc2",
             "is_public": false,
             "is_acceptor": true,
             "is_one_way": false,
             "channel_outpoint": null,
-            "pubkey": "02dbcdba0ea11a91930dcebfa8c6a57b70d797e32c376cf49f20c872a1df0f2dd0",
+            "pubkey": "037431f7b769d9d56e06c914d6c3a31d28b2d0c5368fdd8e182d554169e4d8a6c0",
             "funding_udt_type_script": null,
             "state": {
               "state_name": "ChannelReady"
@@ -2745,7 +1777,7 @@
             "received_tlc_balance": "0x0",
             "pending_tlcs": [],
             "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d5670f",
+            "created_at": "0x1a28b02b825",
             "enabled": true,
             "tlc_expiry_delta": "0x5265c00",
             "tlc_fee_proportional_millionths": "0x3e8",
@@ -2754,122 +1786,34 @@
           }
         ]
       },
-      "latencyMs": 0.17,
+      "latencyMs": 0.23,
       "ok": true,
-      "seq": 65,
-      "at": "2026-12-18T15:47:34.203Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "note",
-      "text": "BassOwl backs Song A with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x0cac72…c463 (preimage hidden until settle)",
-      "paymentHash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-      "seq": 66,
-      "at": "2026-12-18T15:47:34.236Z",
-      "scope": "4NAS"
+      "seq": 36,
+      "at": "2026-12-18T21:16:10.994Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "rpc",
-      "node": "host",
-      "method": "new_invoice",
-      "params": [
-        {
-          "amount": "0x3b9aca00",
-          "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 3: back Song A (Essence (ft. Tems))",
-          "expiry": "0x258",
-          "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-          "hash_algorithm": "sha256"
-        }
-      ],
-      "result": {
-        "invoice_address": "fibt1000000000sandbox10cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-        "invoice": {
-          "currency": "Fibt",
-          "amount": "0x3b9aca00",
-          "signature": null,
-          "data": {
-            "timestamp": "0x1a289d652dc",
-            "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-            "attrs": [
-              {
-                "description": "AuxDuel room 4NAS round 3: back Song A (Essence (ft. Tems))"
-              },
-              {
-                "expiry_time": "0x258"
-              },
-              {
-                "final_htlc_minimum_expiry_delta": "0x36ee800"
-              },
-              {
-                "hash_algorithm": "sha256"
-              },
-              {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
-              }
-            ]
-          }
-        }
-      },
-      "latencyMs": 0.14,
-      "ok": true,
-      "paymentHash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-      "seq": 67,
-      "at": "2026-12-18T15:47:34.237Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "payer:BassOwl",
-      "method": "send_payment",
-      "params": [
-        {
-          "invoice": "fibt1000000000sandbox10cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463"
-        }
-      ],
-      "result": {
-        "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-        "payment_preimage": null,
-        "status": "Inflight",
-        "created_at": "0x1a289d652dd",
-        "last_updated_at": "0x1a289d652dd",
-        "failed_error": null,
-        "fee": "0x0",
-        "custom_records": null,
-        "routers": []
-      },
-      "latencyMs": 0.04,
-      "ok": true,
-      "paymentHash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-      "seq": 68,
-      "at": "2026-12-18T15:47:34.237Z",
-      "scope": "4NAS"
-    },
-    {
-      "mode": "sandbox",
-      "kind": "rpc",
-      "node": "host",
+      "node": "host (verifier)",
       "method": "get_invoice",
       "params": [
         {
-          "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463"
+          "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox10cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
+        "invoice_address": "fibt1000000000sandbox13e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x3b9aca00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d652dc",
-            "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
+            "timestamp": "0x1a28b02b832",
+            "payment_hash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 3: back Song A (Essence (ft. Tems))"
+                "description": "AuxDuel room 99JS round 1: back Song A (Last Last)"
               },
               {
                 "expiry_time": "0x258"
@@ -2881,28 +1825,177 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         },
-        "status": "Received"
+        "status": "Paid"
+      },
+      "latencyMs": 0.06,
+      "ok": true,
+      "paymentHash": "0x3e42cabebf4975119985928f2f95f103bb6b8ee8418fbd38903483d29b3b186a",
+      "seq": 37,
+      "at": "2026-12-18T21:16:11.234Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host (verifier)",
+      "method": "get_invoice",
+      "params": [
+        {
+          "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1500000000sandbox11f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x59682f00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b02b833",
+            "payment_hash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 1: back Song B (Water)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Cancelled"
       },
       "latencyMs": 0.02,
       "ok": true,
-      "paymentHash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-      "seq": 69,
-      "at": "2026-12-18T15:47:34.237Z",
-      "scope": "4NAS"
+      "paymentHash": "0x1f4ea06ccf661a7a31d0eb9c89d488dcd3efcf15dda7a745be97f43a828c7cc1",
+      "seq": 38,
+      "at": "2026-12-18T21:16:11.238Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host (verifier)",
+      "method": "get_invoice",
+      "params": [
+        {
+          "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt2000000000sandbox1ad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x77359400",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b02b834",
+            "payment_hash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 1: back Song A (Last Last)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Paid"
+      },
+      "latencyMs": 0.02,
+      "ok": true,
+      "paymentHash": "0xad252e99f275493ece2061d7c09239d08ec70c9ec8afac74cb4b2af357922d77",
+      "seq": 39,
+      "at": "2026-12-18T21:16:11.240Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host (verifier)",
+      "method": "get_invoice",
+      "params": [
+        {
+          "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox125c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b02b835",
+            "payment_hash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 1: back Song B (Water)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Cancelled"
+      },
+      "latencyMs": 0.02,
+      "ok": true,
+      "paymentHash": "0x25c2c2f18e3a8cfa673988ebb2111dac6e5b13203592bf328ed6f59f0598b0b1",
+      "seq": 40,
+      "at": "2026-12-18T21:16:11.242Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
-      "text": "EchoFox backs Song B with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0xaa54a8…330a (preimage hidden until settle)",
-      "paymentHash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
-      "seq": 70,
-      "at": "2026-12-18T15:47:34.240Z",
-      "scope": "4NAS"
+      "text": "Round 2 started: A \"Essence (ft. Tems)\" vs B \"Calm Down\" · 30 s · vote 10 CKB · most CKB backed wins",
+      "seq": 41,
+      "at": "2026-12-18T21:16:11.244Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "NeonLynx backs Song A with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0xdbfa73…0e6c (preimage hidden until settle)",
+      "paymentHash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
+      "seq": 42,
+      "at": "2026-12-18T21:16:11.246Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -2913,24 +2006,24 @@
         {
           "amount": "0x3b9aca00",
           "currency": "Fibt",
-          "description": "AuxDuel room 4NAS round 3: back Song B (Calm Down)",
+          "description": "AuxDuel room 99JS round 2: back Song A (Essence (ft. Tems))",
           "expiry": "0x258",
-          "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+          "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
           "hash_algorithm": "sha256"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox1aa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+        "invoice_address": "fibt1000000000sandbox1dbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x3b9aca00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d652e0",
-            "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+            "timestamp": "0x1a28b032e6e",
+            "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 3: back Song B (Calm Down)"
+                "description": "AuxDuel room 99JS round 2: back Song A (Essence (ft. Tems))"
               },
               {
                 "expiry_time": "0x258"
@@ -2942,46 +2035,46 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         }
       },
-      "latencyMs": 0.1,
+      "latencyMs": 0.04,
       "ok": true,
-      "paymentHash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
-      "seq": 71,
-      "at": "2026-12-18T15:47:34.240Z",
-      "scope": "4NAS"
+      "paymentHash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
+      "seq": 43,
+      "at": "2026-12-18T21:16:11.246Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "rpc",
-      "node": "payer:EchoFox",
+      "node": "payer:NeonLynx",
       "method": "send_payment",
       "params": [
         {
-          "invoice": "fibt1000000000sandbox1aa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a"
+          "invoice": "fibt1000000000sandbox1dbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c"
         }
       ],
       "result": {
-        "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+        "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
         "payment_preimage": null,
         "status": "Inflight",
-        "created_at": "0x1a289d652e0",
-        "last_updated_at": "0x1a289d652e0",
+        "created_at": "0x1a28b032e6e",
+        "last_updated_at": "0x1a28b032e6e",
         "failed_error": null,
         "fee": "0x0",
         "custom_records": null,
         "routers": []
       },
-      "latencyMs": 0.04,
+      "latencyMs": 0.02,
       "ok": true,
-      "paymentHash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
-      "seq": 72,
-      "at": "2026-12-18T15:47:34.240Z",
-      "scope": "4NAS"
+      "paymentHash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
+      "seq": 44,
+      "at": "2026-12-18T21:16:11.246Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -2990,21 +2083,21 @@
       "method": "get_invoice",
       "params": [
         {
-          "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a"
+          "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox1aa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+        "invoice_address": "fibt1000000000sandbox1dbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
         "invoice": {
           "currency": "Fibt",
           "amount": "0x3b9aca00",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d652e0",
-            "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+            "timestamp": "0x1a28b032e6e",
+            "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 3: back Song B (Calm Down)"
+                "description": "AuxDuel room 99JS round 2: back Song A (Essence (ft. Tems))"
               },
               {
                 "expiry_time": "0x258"
@@ -3016,7 +2109,7 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
@@ -3025,41 +2118,47 @@
       },
       "latencyMs": 0.01,
       "ok": true,
-      "paymentHash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
-      "seq": 73,
-      "at": "2026-12-18T15:47:34.240Z",
-      "scope": "4NAS"
+      "paymentHash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
+      "seq": 45,
+      "at": "2026-12-18T21:16:11.246Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
-      "text": "t = 0 (timer) · Song A 10 CKB from 1 · Song B 10 CKB from 1 · tie",
-      "seq": 74,
-      "at": "2026-12-18T15:47:54.229Z",
-      "scope": "4NAS"
+      "text": "EchoFox backs Song B with 20 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x4ed9c8…aba4 (preimage hidden until settle)",
+      "paymentHash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+      "seq": 46,
+      "at": "2026-12-18T21:16:11.247Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "rpc",
       "node": "host",
-      "method": "cancel_invoice",
+      "method": "new_invoice",
       "params": [
         {
-          "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463"
+          "amount": "0x77359400",
+          "currency": "Fibt",
+          "description": "AuxDuel room 99JS round 2: back Song B (Calm Down)",
+          "expiry": "0x258",
+          "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+          "hash_algorithm": "sha256"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox10cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
+        "invoice_address": "fibt2000000000sandbox14ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
         "invoice": {
           "currency": "Fibt",
-          "amount": "0x3b9aca00",
+          "amount": "0x77359400",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d652dc",
-            "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
+            "timestamp": "0x1a28b032e6f",
+            "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 3: back Song A (Essence (ft. Tems))"
+                "description": "AuxDuel room 99JS round 2: back Song B (Calm Down)"
               },
               {
                 "expiry_time": "0x258"
@@ -3071,42 +2170,69 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
-        },
-        "status": "Cancelled"
+        }
       },
-      "latencyMs": 0.2,
+      "latencyMs": 0.02,
       "ok": true,
-      "paymentHash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-      "seq": 75,
-      "at": "2026-12-18T15:47:54.230Z",
-      "scope": "4NAS"
+      "paymentHash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+      "seq": 47,
+      "at": "2026-12-18T21:16:11.247Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:EchoFox",
+      "method": "send_payment",
+      "params": [
+        {
+          "invoice": "fibt2000000000sandbox14ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4"
+        }
+      ],
+      "result": {
+        "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+        "payment_preimage": null,
+        "status": "Inflight",
+        "created_at": "0x1a28b032e6f",
+        "last_updated_at": "0x1a28b032e6f",
+        "failed_error": null,
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.01,
+      "ok": true,
+      "paymentHash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+      "seq": 48,
+      "at": "2026-12-18T21:16:11.247Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "rpc",
       "node": "host",
-      "method": "cancel_invoice",
+      "method": "get_invoice",
       "params": [
         {
-          "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a"
+          "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4"
         }
       ],
       "result": {
-        "invoice_address": "fibt1000000000sandbox1aa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+        "invoice_address": "fibt2000000000sandbox14ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
         "invoice": {
           "currency": "Fibt",
-          "amount": "0x3b9aca00",
+          "amount": "0x77359400",
           "signature": null,
           "data": {
-            "timestamp": "0x1a289d652e0",
-            "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+            "timestamp": "0x1a28b032e6f",
+            "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
             "attrs": [
               {
-                "description": "AuxDuel room 4NAS round 3: back Song B (Calm Down)"
+                "description": "AuxDuel room 99JS round 2: back Song B (Calm Down)"
               },
               {
                 "expiry_time": "0x258"
@@ -3118,54 +2244,528 @@
                 "hash_algorithm": "sha256"
               },
               {
-                "payee_public_key": "026f3d27edb0845346c4e234411a449801a26923b3e3641bb94885a385cb21ab9e"
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Received"
+      },
+      "latencyMs": 0.01,
+      "ok": true,
+      "paymentHash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+      "seq": 49,
+      "at": "2026-12-18T21:16:11.247Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "LunarKudu backs Song B with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0xbabc27…db80 (preimage hidden until settle)",
+      "paymentHash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+      "seq": 50,
+      "at": "2026-12-18T21:16:11.249Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "new_invoice",
+      "params": [
+        {
+          "amount": "0x3b9aca00",
+          "currency": "Fibt",
+          "description": "AuxDuel room 99JS round 2: back Song B (Calm Down)",
+          "expiry": "0x258",
+          "payment_hash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+          "hash_algorithm": "sha256"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1babc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b032e71",
+            "payment_hash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 2: back Song B (Calm Down)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        }
+      },
+      "latencyMs": 0.02,
+      "ok": true,
+      "paymentHash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+      "seq": 51,
+      "at": "2026-12-18T21:16:11.249Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:LunarKudu",
+      "method": "send_payment",
+      "params": [
+        {
+          "invoice": "fibt1000000000sandbox1babc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80"
+        }
+      ],
+      "result": {
+        "payment_hash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+        "payment_preimage": null,
+        "status": "Inflight",
+        "created_at": "0x1a28b032e71",
+        "last_updated_at": "0x1a28b032e71",
+        "failed_error": null,
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.01,
+      "ok": true,
+      "paymentHash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+      "seq": 52,
+      "at": "2026-12-18T21:16:11.249Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "get_invoice",
+      "params": [
+        {
+          "payment_hash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1babc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b032e71",
+            "payment_hash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 2: back Song B (Calm Down)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Received"
+      },
+      "latencyMs": 0.01,
+      "ok": true,
+      "paymentHash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+      "seq": 53,
+      "at": "2026-12-18T21:16:11.249Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "cancel_invoice",
+      "params": [
+        {
+          "payment_hash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1babc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b032e71",
+            "payment_hash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 2: back Song B (Calm Down)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
               }
             ]
           }
         },
         "status": "Cancelled"
       },
-      "latencyMs": 0.1,
+      "latencyMs": 0.03,
       "ok": true,
-      "paymentHash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
-      "seq": 76,
-      "at": "2026-12-18T15:47:54.230Z",
-      "scope": "4NAS"
+      "paymentHash": "0xbabc2716be8606b6b0a1fc1a562fb47650d84dabcce43c56fa7f28f84bc6db80",
+      "seq": 54,
+      "at": "2026-12-18T21:16:11.251Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "LunarKudu backs Song A with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0xb94883…7ea3 (preimage hidden until settle)",
+      "paymentHash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+      "seq": 55,
+      "at": "2026-12-18T21:16:11.251Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "new_invoice",
+      "params": [
+        {
+          "amount": "0x3b9aca00",
+          "currency": "Fibt",
+          "description": "AuxDuel room 99JS round 2: back Song A (Essence (ft. Tems))",
+          "expiry": "0x258",
+          "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+          "hash_algorithm": "sha256"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1b948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b032e73",
+            "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 2: back Song A (Essence (ft. Tems))"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        }
+      },
+      "latencyMs": 0.02,
+      "ok": true,
+      "paymentHash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+      "seq": 56,
+      "at": "2026-12-18T21:16:11.251Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:LunarKudu",
+      "method": "send_payment",
+      "params": [
+        {
+          "invoice": "fibt1000000000sandbox1b948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3"
+        }
+      ],
+      "result": {
+        "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+        "payment_preimage": null,
+        "status": "Inflight",
+        "created_at": "0x1a28b032e73",
+        "last_updated_at": "0x1a28b032e73",
+        "failed_error": null,
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.01,
+      "ok": true,
+      "paymentHash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+      "seq": 57,
+      "at": "2026-12-18T21:16:11.251Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "get_invoice",
+      "params": [
+        {
+          "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1b948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b032e73",
+            "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 2: back Song A (Essence (ft. Tems))"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Received"
+      },
+      "latencyMs": 0.01,
+      "ok": true,
+      "paymentHash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+      "seq": 58,
+      "at": "2026-12-18T21:16:11.251Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "t = 0 (timer) · Song A 20 CKB from 2 · Song B 20 CKB from 1 · tie",
+      "seq": 59,
+      "at": "2026-12-18T21:16:41.270Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "cancel_invoice",
+      "params": [
+        {
+          "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1dbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b032e6e",
+            "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 2: back Song A (Essence (ft. Tems))"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Cancelled"
+      },
+      "latencyMs": 0.18,
+      "ok": true,
+      "paymentHash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
+      "seq": 60,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "cancel_invoice",
+      "params": [
+        {
+          "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt2000000000sandbox14ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x77359400",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b032e6f",
+            "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 2: back Song B (Calm Down)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Cancelled"
+      },
+      "latencyMs": 0.09,
+      "ok": true,
+      "paymentHash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+      "seq": 61,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "cancel_invoice",
+      "params": [
+        {
+          "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1b948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b032e73",
+            "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 2: back Song A (Essence (ft. Tems))"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Cancelled"
+      },
+      "latencyMs": 0.08,
+      "ok": true,
+      "paymentHash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+      "seq": 62,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "batch",
       "ok": true,
-      "latencyMs": 0.37,
-      "text": "Batch at t = 0: 0 settled, 2 cancelled, total 0.37 ms",
-      "seq": 77,
-      "at": "2026-12-18T15:47:54.230Z",
-      "scope": "4NAS"
+      "latencyMs": 0.49,
+      "text": "Batch at t = 0: 0 settled, 3 cancelled, total 0.49 ms",
+      "seq": 63,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
-      "text": "Tie again: every hold cancelled, nobody pays. Host picks the song.",
-      "seq": 78,
-      "at": "2026-12-18T15:47:54.230Z",
-      "scope": "4NAS"
+      "text": "Round 3 (rematch of round 2) started: A \"Essence (ft. Tems)\" vs B \"Calm Down\" · 20 s · vote 10 CKB · most CKB backed wins",
+      "seq": 64,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "Tie: every hold cancelled, nobody pays. Instant rematch: round 3",
+      "seq": 65,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "rpc",
-      "node": "payer:BassOwl",
+      "node": "payer:NeonLynx",
       "method": "get_payment",
       "params": [
         {
-          "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463"
+          "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c"
         }
       ],
       "result": {
-        "payment_hash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
+        "payment_hash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
         "payment_preimage": null,
         "status": "Failed",
-        "created_at": "0x1a289d652dd",
-        "last_updated_at": "0x1a289d6a0f6",
+        "created_at": "0x1a28b032e6e",
+        "last_updated_at": "0x1a28b03a3b7",
         "failed_error": "IncorrectOrUnknownPaymentDetails",
         "fee": "0x0",
         "custom_records": null,
@@ -3173,10 +2773,10 @@
       },
       "latencyMs": 0.06,
       "ok": true,
-      "paymentHash": "0x0cac729e73868aa0159cc26491519b4cc57de83cc596b4efad75431b3fc0c463",
-      "seq": 79,
-      "at": "2026-12-18T15:47:54.230Z",
-      "scope": "4NAS"
+      "paymentHash": "0xdbfa73160c8860e7959f14c097a32eaa3a8eb4b0a4084095e9a8e79f621b0e6c",
+      "seq": 66,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -3185,26 +2785,54 @@
       "method": "get_payment",
       "params": [
         {
-          "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a"
+          "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4"
         }
       ],
       "result": {
-        "payment_hash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
+        "payment_hash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
         "payment_preimage": null,
         "status": "Failed",
-        "created_at": "0x1a289d652e0",
-        "last_updated_at": "0x1a289d6a0f6",
+        "created_at": "0x1a28b032e6f",
+        "last_updated_at": "0x1a28b03a3b7",
         "failed_error": "IncorrectOrUnknownPaymentDetails",
         "fee": "0x0",
         "custom_records": null,
         "routers": []
       },
-      "latencyMs": 0.04,
+      "latencyMs": 0.03,
       "ok": true,
-      "paymentHash": "0xaa54a8bec519406d0a98749ec7d2f1337945e4d4d3de03bde01eb359ad82330a",
-      "seq": 80,
-      "at": "2026-12-18T15:47:54.230Z",
-      "scope": "4NAS"
+      "paymentHash": "0x4ed9c89107dec4a1de2ec31c41ebeb996eac52f62588312f4a6062f86f2aaba4",
+      "seq": 67,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:LunarKudu",
+      "method": "get_payment",
+      "params": [
+        {
+          "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3"
+        }
+      ],
+      "result": {
+        "payment_hash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+        "payment_preimage": null,
+        "status": "Failed",
+        "created_at": "0x1a28b032e73",
+        "last_updated_at": "0x1a28b03a3b7",
+        "failed_error": "IncorrectOrUnknownPaymentDetails",
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.03,
+      "ok": true,
+      "paymentHash": "0xb948838142b545c2518ae4a3743f77cad321cfd3ad29a42c29f4c1433ece7ea3",
+      "seq": 68,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
@@ -3217,12 +2845,12 @@
       "result": {
         "channels": [
           {
-            "channel_id": "0xe2962939647cb3092bc6b97ed212fa385c117dc7797d002921f8f043a5835f5c",
+            "channel_id": "0x59b3a67a6e312af512574be08b17eae94057d707bf62d13971be1c38e58f2209",
             "is_public": false,
             "is_acceptor": true,
             "is_one_way": false,
             "channel_outpoint": null,
-            "pubkey": "038fb761ddb61a1e8a04e8543c48233b14312db7b32174bb62ff6d2758c73bc487",
+            "pubkey": "03878ae2b654000e096b0a6f80aaf31ddc084d101fd515c4513cfe6e040095f52b",
             "funding_udt_type_script": null,
             "state": {
               "state_name": "ChannelReady"
@@ -3233,7 +2861,7 @@
             "received_tlc_balance": "0x0",
             "pending_tlcs": [],
             "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d56708",
+            "created_at": "0x1a28b02b821",
             "enabled": true,
             "tlc_expiry_delta": "0x5265c00",
             "tlc_fee_proportional_millionths": "0x3e8",
@@ -3241,12 +2869,12 @@
             "failure_detail": null
           },
           {
-            "channel_id": "0x69a400c434127cad60264b45fda8612d75409e1686d0f07b53b3998b09f533ee",
+            "channel_id": "0x7b591ce70a042a9e8074ffb5460c074f20668e006d406bddc2658eae1ba10ebc",
             "is_public": false,
             "is_acceptor": true,
             "is_one_way": false,
             "channel_outpoint": null,
-            "pubkey": "0258d0e0e58509cddadcdf9b850a2204bb8c4abb0b7fb80e812c53982085d91f80",
+            "pubkey": "0335a36e8dbb280606f2fbd26b1cb55bafed70f52f7ae7960dd5bc7d91bda66e33",
             "funding_udt_type_script": null,
             "state": {
               "state_name": "ChannelReady"
@@ -3257,7 +2885,7 @@
             "received_tlc_balance": "0x0",
             "pending_tlcs": [],
             "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d5670b",
+            "created_at": "0x1a28b02b823",
             "enabled": true,
             "tlc_expiry_delta": "0x5265c00",
             "tlc_fee_proportional_millionths": "0x3e8",
@@ -3265,12 +2893,12 @@
             "failure_detail": null
           },
           {
-            "channel_id": "0x1f956b89173e87e7456130b029f37b76528a8f5d54a33a5cf3e734cdd5814bd5",
+            "channel_id": "0x786ae3b4efb580d112e169ccf6f4a626ecb2b7407d9a3de7f564f530ddf7534c",
             "is_public": false,
             "is_acceptor": true,
             "is_one_way": false,
             "channel_outpoint": null,
-            "pubkey": "030200b9c108cd92386ceb726bf74e669425ecd15aa63d5cf9a108025a754d4be3",
+            "pubkey": "02efe773e17777e7be8677bcf21c9a3f4b2c6f435c1136d6f5253bae8508a0869b",
             "funding_udt_type_script": null,
             "state": {
               "state_name": "ChannelReady"
@@ -3281,7 +2909,7 @@
             "received_tlc_balance": "0x0",
             "pending_tlcs": [],
             "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d5670d",
+            "created_at": "0x1a28b02b824",
             "enabled": true,
             "tlc_expiry_delta": "0x5265c00",
             "tlc_fee_proportional_millionths": "0x3e8",
@@ -3289,12 +2917,12 @@
             "failure_detail": null
           },
           {
-            "channel_id": "0x74edf1e594e0aaf9103ea7625d9e7ddacd6d9dfe8efaa32d7415afb546146f6f",
+            "channel_id": "0xf47cb1ddbff6ab16b13a2d45af3e703977176d208f5d4608f48ec277505dbcc2",
             "is_public": false,
             "is_acceptor": true,
             "is_one_way": false,
             "channel_outpoint": null,
-            "pubkey": "02dbcdba0ea11a91930dcebfa8c6a57b70d797e32c376cf49f20c872a1df0f2dd0",
+            "pubkey": "037431f7b769d9d56e06c914d6c3a31d28b2d0c5368fdd8e182d554169e4d8a6c0",
             "funding_udt_type_script": null,
             "state": {
               "state_name": "ChannelReady"
@@ -3305,7 +2933,7 @@
             "received_tlc_balance": "0x0",
             "pending_tlcs": [],
             "latest_commitment_transaction_hash": null,
-            "created_at": "0x1a289d5670f",
+            "created_at": "0x1a28b02b825",
             "enabled": true,
             "tlc_expiry_delta": "0x5265c00",
             "tlc_fee_proportional_millionths": "0x3e8",
@@ -3314,19 +2942,579 @@
           }
         ]
       },
-      "latencyMs": 0.2,
+      "latencyMs": 0.09,
       "ok": true,
+      "seq": 69,
+      "at": "2026-12-18T21:16:41.271Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "BassOwl backs Song A with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0x49e600…ab64 (preimage hidden until settle)",
+      "paymentHash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+      "seq": 70,
+      "at": "2026-12-18T21:16:41.501Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "new_invoice",
+      "params": [
+        {
+          "amount": "0x3b9aca00",
+          "currency": "Fibt",
+          "description": "AuxDuel room 99JS round 3: back Song A (Essence (ft. Tems))",
+          "expiry": "0x258",
+          "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+          "hash_algorithm": "sha256"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox149e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b03a49d",
+            "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 3: back Song A (Essence (ft. Tems))"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        }
+      },
+      "latencyMs": 0.08,
+      "ok": true,
+      "paymentHash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+      "seq": 71,
+      "at": "2026-12-18T21:16:41.501Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:BassOwl",
+      "method": "send_payment",
+      "params": [
+        {
+          "invoice": "fibt1000000000sandbox149e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64"
+        }
+      ],
+      "result": {
+        "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+        "payment_preimage": null,
+        "status": "Inflight",
+        "created_at": "0x1a28b03a49d",
+        "last_updated_at": "0x1a28b03a49d",
+        "failed_error": null,
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.02,
+      "ok": true,
+      "paymentHash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+      "seq": 72,
+      "at": "2026-12-18T21:16:41.501Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "get_invoice",
+      "params": [
+        {
+          "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox149e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b03a49d",
+            "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 3: back Song A (Essence (ft. Tems))"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Received"
+      },
+      "latencyMs": 0.02,
+      "ok": true,
+      "paymentHash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+      "seq": 73,
+      "at": "2026-12-18T21:16:41.501Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "EchoFox backs Song B with 10 CKB: fresh 32-byte preimage generated, payment_hash = sha256(preimage) = 0xb26fea…66cf (preimage hidden until settle)",
+      "paymentHash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+      "seq": 74,
+      "at": "2026-12-18T21:16:41.506Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "new_invoice",
+      "params": [
+        {
+          "amount": "0x3b9aca00",
+          "currency": "Fibt",
+          "description": "AuxDuel room 99JS round 3: back Song B (Calm Down)",
+          "expiry": "0x258",
+          "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+          "hash_algorithm": "sha256"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1b26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b03a4a2",
+            "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 3: back Song B (Calm Down)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        }
+      },
+      "latencyMs": 0.04,
+      "ok": true,
+      "paymentHash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+      "seq": 75,
+      "at": "2026-12-18T21:16:41.506Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:EchoFox",
+      "method": "send_payment",
+      "params": [
+        {
+          "invoice": "fibt1000000000sandbox1b26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf"
+        }
+      ],
+      "result": {
+        "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+        "payment_preimage": null,
+        "status": "Inflight",
+        "created_at": "0x1a28b03a4a2",
+        "last_updated_at": "0x1a28b03a4a2",
+        "failed_error": null,
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.02,
+      "ok": true,
+      "paymentHash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+      "seq": 76,
+      "at": "2026-12-18T21:16:41.506Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "get_invoice",
+      "params": [
+        {
+          "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1b26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b03a4a2",
+            "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 3: back Song B (Calm Down)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Received"
+      },
+      "latencyMs": 0.01,
+      "ok": true,
+      "paymentHash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+      "seq": 77,
+      "at": "2026-12-18T21:16:41.506Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "t = 0 (timer) · Song A 10 CKB from 1 · Song B 10 CKB from 1 · tie",
+      "seq": 78,
+      "at": "2026-12-18T21:17:01.298Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "cancel_invoice",
+      "params": [
+        {
+          "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox149e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b03a49d",
+            "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 3: back Song A (Essence (ft. Tems))"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Cancelled"
+      },
+      "latencyMs": 0.14,
+      "ok": true,
+      "paymentHash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+      "seq": 79,
+      "at": "2026-12-18T21:17:01.298Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "cancel_invoice",
+      "params": [
+        {
+          "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf"
+        }
+      ],
+      "result": {
+        "invoice_address": "fibt1000000000sandbox1b26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0x3b9aca00",
+          "signature": null,
+          "data": {
+            "timestamp": "0x1a28b03a4a2",
+            "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+            "attrs": [
+              {
+                "description": "AuxDuel room 99JS round 3: back Song B (Calm Down)"
+              },
+              {
+                "expiry_time": "0x258"
+              },
+              {
+                "final_htlc_minimum_expiry_delta": "0x36ee800"
+              },
+              {
+                "hash_algorithm": "sha256"
+              },
+              {
+                "payee_public_key": "02561e0907e75dd03a2781de32c8a27803fdfec48959736120eabfd0a0ea416f7a"
+              }
+            ]
+          }
+        },
+        "status": "Cancelled"
+      },
+      "latencyMs": 0.06,
+      "ok": true,
+      "paymentHash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+      "seq": 80,
+      "at": "2026-12-18T21:17:01.298Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "batch",
+      "ok": true,
+      "latencyMs": 0.23,
+      "text": "Batch at t = 0: 0 settled, 2 cancelled, total 0.23 ms",
       "seq": 81,
-      "at": "2026-12-18T15:47:54.230Z",
-      "scope": "4NAS"
+      "at": "2026-12-18T21:17:01.298Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "note",
+      "text": "Tie again: every hold cancelled, nobody pays. Host picks the song.",
+      "seq": 82,
+      "at": "2026-12-18T21:17:01.298Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:BassOwl",
+      "method": "get_payment",
+      "params": [
+        {
+          "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64"
+        }
+      ],
+      "result": {
+        "payment_hash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+        "payment_preimage": null,
+        "status": "Failed",
+        "created_at": "0x1a28b03a49d",
+        "last_updated_at": "0x1a28b03f1f2",
+        "failed_error": "IncorrectOrUnknownPaymentDetails",
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.03,
+      "ok": true,
+      "paymentHash": "0x49e600b4db43adabfdc54b128ac6cf82dabc04fade78e045d9466b6aa6f3ab64",
+      "seq": 83,
+      "at": "2026-12-18T21:17:01.298Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "payer:EchoFox",
+      "method": "get_payment",
+      "params": [
+        {
+          "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf"
+        }
+      ],
+      "result": {
+        "payment_hash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+        "payment_preimage": null,
+        "status": "Failed",
+        "created_at": "0x1a28b03a4a2",
+        "last_updated_at": "0x1a28b03f1f2",
+        "failed_error": "IncorrectOrUnknownPaymentDetails",
+        "fee": "0x0",
+        "custom_records": null,
+        "routers": []
+      },
+      "latencyMs": 0.02,
+      "ok": true,
+      "paymentHash": "0xb26feacda1968d65586e58d21c88928fb4fec150df1082429de929f5ba3c66cf",
+      "seq": 84,
+      "at": "2026-12-18T21:17:01.298Z",
+      "scope": "99JS"
+    },
+    {
+      "mode": "sandbox",
+      "kind": "rpc",
+      "node": "host",
+      "method": "list_channels",
+      "params": [
+        {}
+      ],
+      "result": {
+        "channels": [
+          {
+            "channel_id": "0x59b3a67a6e312af512574be08b17eae94057d707bf62d13971be1c38e58f2209",
+            "is_public": false,
+            "is_acceptor": true,
+            "is_one_way": false,
+            "channel_outpoint": null,
+            "pubkey": "03878ae2b654000e096b0a6f80aaf31ddc084d101fd515c4513cfe6e040095f52b",
+            "funding_udt_type_script": null,
+            "state": {
+              "state_name": "ChannelReady"
+            },
+            "local_balance": "0x3b9aca00",
+            "offered_tlc_balance": "0x0",
+            "remote_balance": "0xb68a0aa00",
+            "received_tlc_balance": "0x0",
+            "pending_tlcs": [],
+            "latest_commitment_transaction_hash": null,
+            "created_at": "0x1a28b02b821",
+            "enabled": true,
+            "tlc_expiry_delta": "0x5265c00",
+            "tlc_fee_proportional_millionths": "0x3e8",
+            "shutdown_transaction_hash": null,
+            "failure_detail": null
+          },
+          {
+            "channel_id": "0x7b591ce70a042a9e8074ffb5460c074f20668e006d406bddc2658eae1ba10ebc",
+            "is_public": false,
+            "is_acceptor": true,
+            "is_one_way": false,
+            "channel_outpoint": null,
+            "pubkey": "0335a36e8dbb280606f2fbd26b1cb55bafed70f52f7ae7960dd5bc7d91bda66e33",
+            "funding_udt_type_script": null,
+            "state": {
+              "state_name": "ChannelReady"
+            },
+            "local_balance": "0x77359400",
+            "offered_tlc_balance": "0x0",
+            "remote_balance": "0xb2d05e000",
+            "received_tlc_balance": "0x0",
+            "pending_tlcs": [],
+            "latest_commitment_transaction_hash": null,
+            "created_at": "0x1a28b02b823",
+            "enabled": true,
+            "tlc_expiry_delta": "0x5265c00",
+            "tlc_fee_proportional_millionths": "0x3e8",
+            "shutdown_transaction_hash": null,
+            "failure_detail": null
+          },
+          {
+            "channel_id": "0x786ae3b4efb580d112e169ccf6f4a626ecb2b7407d9a3de7f564f530ddf7534c",
+            "is_public": false,
+            "is_acceptor": true,
+            "is_one_way": false,
+            "channel_outpoint": null,
+            "pubkey": "02efe773e17777e7be8677bcf21c9a3f4b2c6f435c1136d6f5253bae8508a0869b",
+            "funding_udt_type_script": null,
+            "state": {
+              "state_name": "ChannelReady"
+            },
+            "local_balance": "0x0",
+            "offered_tlc_balance": "0x0",
+            "remote_balance": "0xba43b7400",
+            "received_tlc_balance": "0x0",
+            "pending_tlcs": [],
+            "latest_commitment_transaction_hash": null,
+            "created_at": "0x1a28b02b824",
+            "enabled": true,
+            "tlc_expiry_delta": "0x5265c00",
+            "tlc_fee_proportional_millionths": "0x3e8",
+            "shutdown_transaction_hash": null,
+            "failure_detail": null
+          },
+          {
+            "channel_id": "0xf47cb1ddbff6ab16b13a2d45af3e703977176d208f5d4608f48ec277505dbcc2",
+            "is_public": false,
+            "is_acceptor": true,
+            "is_one_way": false,
+            "channel_outpoint": null,
+            "pubkey": "037431f7b769d9d56e06c914d6c3a31d28b2d0c5368fdd8e182d554169e4d8a6c0",
+            "funding_udt_type_script": null,
+            "state": {
+              "state_name": "ChannelReady"
+            },
+            "local_balance": "0x0",
+            "offered_tlc_balance": "0x0",
+            "remote_balance": "0xba43b7400",
+            "received_tlc_balance": "0x0",
+            "pending_tlcs": [],
+            "latest_commitment_transaction_hash": null,
+            "created_at": "0x1a28b02b825",
+            "enabled": true,
+            "tlc_expiry_delta": "0x5265c00",
+            "tlc_fee_proportional_millionths": "0x3e8",
+            "shutdown_transaction_hash": null,
+            "failure_detail": null
+          }
+        ]
+      },
+      "latencyMs": 0.06,
+      "ok": true,
+      "seq": 85,
+      "at": "2026-12-18T21:17:01.299Z",
+      "scope": "99JS"
     },
     {
       "mode": "sandbox",
       "kind": "note",
       "text": "Tie broken by host: Song B plays. Nobody was charged for the tie.",
-      "seq": 82,
-      "at": "2026-12-18T15:47:54.261Z",
-      "scope": "4NAS"
+      "seq": 86,
+      "at": "2026-12-18T21:17:01.491Z",
+      "scope": "99JS"
     }
   ]
 }

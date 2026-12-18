@@ -43,6 +43,7 @@ export function publicRound(r: Round): PublicRound {
     endsAt: r.endsAt,
     status: r.status,
     tieDepth: r.tieDepth,
+    winBy: r.winBy,
     rematchOf: r.rematchOf ?? null,
     totals: {
       A: { amountShannons: t.A.amountShannons.toString(), voters: t.A.voters },

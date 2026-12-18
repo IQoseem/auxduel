@@ -27,6 +27,12 @@ export async function GET(req: Request, ctx: RoomCtx) {
         // Coalesce bursts (a batch of settles/cancels) into one state frame.
         let queued = false;
         const unsubRoom = subscribeRoom(room.id, () => {
+          if (room.closed) {
+            // Closed (by the host or the idle sweep): send the final state and release everything.
+            send("state", publicState(room));
+            cleanup();
+            return;
+          }
           if (queued) return;
           queued = true;
           setTimeout(() => {

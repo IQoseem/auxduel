@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0a10;
-  --color-panel: #15131d;
-  --color-panel2: #1d1a28;
-  --color-line: #2c2838;
-  --color-text: #f4f1fa;
-  --color-muted: #9b94ad;
-  --color-side-a: #ff4d8d;
-  --color-side-b: #36d6ff;
-  --color-gold: #ffd166;
-  --color-mint: #3ef0a6;
-  --color-danger: #ff6b6b;
+  /* Live music-battle palette */
+  --color-ink: #100e18; /* main background */
+  --color-panel: #201c2a; /* card surface */
+  --color-panel2: #2a2537; /* raised surface inside a card */
+  --color-line: #3a3449;
+  --color-text: #f5f3fa; /* primary text */
+  --color-muted: #c2bbd4; /* secondary text: ~9.5:1 on the background */
+  --color-side-a: #f45b93; /* Song A */
+  --color-side-b: #62d8f5; /* Song B */
+  --color-gold: #ffd166; /* winner / call to action */
+  --color-mint: #5fe0aa; /* refund */
+  --color-danger: #ff7a85;
   --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -26,8 +27,8 @@ body {
 body {
   font-family: var(--font-sans);
   background-image:
-    radial-gradient(60rem 30rem at 10% -10%, rgb(255 77 141 / 0.12), transparent 60%),
-    radial-gradient(50rem 30rem at 100% 0%, rgb(54 214 255 / 0.1), transparent 60%);
+    radial-gradient(60rem 30rem at 10% -10%, rgb(244 91 147 / 0.14), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 0%, rgb(98 216 245 / 0.11), transparent 60%);
   background-attachment: fixed;
 }
 
@@ -37,10 +38,48 @@ body {
 }
 
 .glow-a {
-  box-shadow: 0 0 0 1px rgb(255 77 141 / 0.5), 0 0 40px -8px rgb(255 77 141 / 0.6);
+  box-shadow: 0 0 0 1px rgb(244 91 147 / 0.55), 0 0 48px -10px rgb(244 91 147 / 0.65);
 }
 .glow-b {
-  box-shadow: 0 0 0 1px rgb(54 214 255 / 0.5), 0 0 40px -8px rgb(54 214 255 / 0.6);
+  box-shadow: 0 0 0 1px rgb(98 216 245 / 0.55), 0 0 48px -10px rgb(98 216 245 / 0.65);
+}
+.glow-gold {
+  box-shadow: 0 0 0 1px rgb(255 209 102 / 0.6), 0 0 56px -10px rgb(255 209 102 / 0.6);
+}
+
+/* Spinning vinyl / pulsing stage lights in the song artwork; paused unless the round is live. */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.art-spin {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: spin 6s linear infinite;
+}
+@keyframes beam {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.art-beam {
+  animation: beam 1.8s ease-in-out infinite;
+}
+.art-still .art-spin,
+.art-still .art-beam {
+  animation-play-state: paused;
+}
+
+details.no-marker > summary {
+  list-style: none;
+}
+details.no-marker > summary::-webkit-details-marker {
+  display: none;
 }
 
 @keyframes flip-in {
@@ -89,7 +128,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .flip-in,
   .pop,
-  .pulse-ring {
+  .pulse-ring,
+  .art-spin,
+  .art-beam {
     animation: none;
   }
 }

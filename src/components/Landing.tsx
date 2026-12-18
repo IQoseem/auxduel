@@ -5,6 +5,7 @@ import { useState } from "react";
 import { api, saveHostSecret } from "@/lib/clientApi";
 import { identity } from "@/lib/identity";
 import { GlobalInspector } from "./Inspector";
+import { Wordmark } from "./Brand";
 import { ModeBadge } from "./ModeBadge";
 
 export function Landing() {
@@ -29,10 +30,7 @@ export function Landing() {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-5 py-10 sm:py-16">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <div className="font-display text-xl font-bold">
-          <span className="text-side-a">Aux</span>
-          <span className="text-side-b">Duel</span>
-        </div>
+        <Wordmark href={null} />
         <ModeBadge />
       </header>
 

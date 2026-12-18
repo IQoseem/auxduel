@@ -74,7 +74,7 @@ function normalize(buf: Float32Array, peak = 0.85) {
 
 function wav(buf: Float32Array): Buffer {
   const data = Buffer.alloc(buf.length * 2);
-  buf.forEach((v, i) => data.writeInt16LE(Math.max(-1, Math.min(1, v)) * 32767, i * 2));
+  buf.forEach((v, i) => data.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v)) * 32767), i * 2));
   const h = Buffer.alloc(44);
   h.write("RIFF", 0);
   h.writeUInt32LE(36 + data.length, 4);
@@ -87,6 +87,7 @@ function wav(buf: Float32Array): Buffer {
   h.writeUInt32LE(SR * 2, 28);
   h.writeUInt16LE(2, 32);
   h.writeUInt16LE(16, 34);
+  h.write("data", 36); // chunk id: without it browsers can't find the samples (NotSupportedError)
   h.writeUInt32LE(data.length, 40);
   return Buffer.concat([h, data]);
 }

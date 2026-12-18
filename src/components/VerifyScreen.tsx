@@ -1,11 +1,11 @@
 "use client";
 // Receipt verifier. The server reads the invoice status back from the node; the browser re-runs the
 // sha256 check locally so you don't have to trust the server.
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Receipt } from "@/lib/receipts";
 import { checkPreimage, verifyReceipt, type VerifyCheck, type VerifyResult } from "@/lib/verify";
 import { GlobalInspector } from "./Inspector";
+import { Wordmark } from "./Brand";
 import { ModeBadge } from "./ModeBadge";
 
 interface ServerResult {
@@ -80,10 +80,10 @@ export function VerifyScreen({ initialHash = "", initialPreimage = "" }: { initi
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-8 pb-24">
       <header className="flex items-center justify-between">
-        <Link href="/" className="font-display text-xl font-bold">
-          <span className="text-side-a">Aux</span>
-          <span className="text-side-b">Duel</span> <span className="text-muted">· verify</span>
-        </Link>
+        <span className="flex items-center gap-2">
+          <Wordmark />
+          <span className="font-display text-xl text-muted">· verify</span>
+        </span>
         <ModeBadge compact />
       </header>
       <div>
@@ -135,7 +135,7 @@ export function VerifyScreen({ initialHash = "", initialPreimage = "" }: { initi
             {r.outcome === "settled"
               ? `Paid — ${r.guest} backed Song ${r.side} (“${r.song}”) and it won.`
               : r.outcome === "returned"
-                ? `Cancelled — ${r.guest} backed Song ${r.side} (“${r.song}”): refunded in full, no fee${r.cancel_reason === "tie" ? " (tie)" : ""}.`
+                ? `Returned — ${r.guest} backed Song ${r.side} (“${r.song}”): 100% back, no fee${r.cancel_reason === "tie" ? " (tie)" : ""}.`
                 : `Status: ${r.outcome}`}
           </div>
           <div className="mt-1 text-xs text-muted">
@@ -184,8 +184,14 @@ export function VerifyScreen({ initialHash = "", initialPreimage = "" }: { initi
         {pastedResult && typeof pastedResult !== "string" && (
           <ul className="mt-3 space-y-2 text-sm">
             {pastedResult.checks.map((c, i) => <Check key={i} c={c} />)}
-            <li className={pastedResult.valid ? "font-semibold text-mint" : "font-semibold text-danger"}>
-              {pastedResult.valid ? `Valid ${pastedResult.kind} receipt` : "Not valid"}
+            <li className={!pastedResult.valid ? "font-semibold text-danger" : pastedResult.needsNode ? "font-semibold text-gold" : "font-semibold text-mint"}>
+              {pastedResult.headline}
+              {pastedResult.valid && pastedResult.needsNode && (
+                <span className="mt-1 block text-xs font-normal text-muted">
+                  A cancelled hold reveals no secret, so a receipt alone can&apos;t prove it. Look the payment_hash up above to read its status
+                  back from the node.
+                </span>
+              )}
             </li>
           </ul>
         )}
