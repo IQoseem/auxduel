@@ -5,7 +5,7 @@
 - **Track:** Show Me the Use Case: Fiber Network Product Hackathon
 - **Pitch:** Two songs. Pick one. Back it with a tap. The crowd's favourite plays next, and if your song loses, your money comes straight back.
 
-**Try it:** https://auxduel.onrender.com · **Video:** `<video-url>` · **Repo:** https://github.com/IQoseem/auxduel · **For judges:** [JUDGES.md](JUDGES.md)
+**Try it:** https://auxduel.onrender.com · **Video:** https://youtu.be/_AsYeDwAeqQ · **Repo:** https://github.com/IQoseem/auxduel · **For judges:** [JUDGES.md](JUDGES.md)
 
 At most parties one person holds the aux and everyone else complains about it. AuxDuel lets the room decide instead. The DJ puts up two songs, people back the one they want from their phones, and after 30 seconds the side with more behind it wins and that song plays. If you backed the losing song, you get your money back straight away. Only the winning side pays, and that money goes to the DJ.
 

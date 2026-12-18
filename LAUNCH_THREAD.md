@@ -39,6 +39,6 @@ Why only payment channels? A room makes dozens of tiny locks and refunds every 3
 **7/7**
 Built for the Nervos "Show Me the Use Case: Fiber Network Product Hackathon" by team AuxDuel (@IQoseem16747).
 
-Demo: https://auxduel.onrender.com · Video: <video-url> · Code: https://github.com/IQoseem/auxduel
+Demo: https://auxduel.onrender.com · Video: https://youtu.be/_AsYeDwAeqQ · Code: https://github.com/IQoseem/auxduel
 
 [Tag the organisers' public account only after confirming the exact handle.]

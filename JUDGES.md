@@ -5,7 +5,7 @@
 - **Track:** Show Me the Use Case: Fiber Network Product Hackathon
 - **Pitch:** Two songs. Pick one. Back it with a tap. The crowd's favourite plays next, and if your song loses, your money comes straight back.
 
-**Hosted app:** https://auxduel.onrender.com · **Video:** `<video-url>` · **Repo:** https://github.com/IQoseem/auxduel
+**Hosted app:** https://auxduel.onrender.com · **Video:** https://youtu.be/_AsYeDwAeqQ · **Repo:** https://github.com/IQoseem/auxduel
 
 > **First load can be slow.** The app is on Render's free tier, which puts it to sleep when idle. If the page takes a while, wait up to about a minute for it to wake up; after that it is fast.
 
@@ -68,7 +68,7 @@ Full table: [README](README.md#what-is-live-and-what-is-simulated).
 ## Links
 
 - Hosted app: https://auxduel.onrender.com
-- Video: `<video-url>`
+- Video: https://youtu.be/_AsYeDwAeqQ
 - Repo: https://github.com/IQoseem/auxduel
 - Team AuxDuel: IQoseem (@IQoseem16747)
 - Launch thread draft (not posted): [LAUNCH_THREAD.md](LAUNCH_THREAD.md)

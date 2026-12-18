@@ -9,7 +9,7 @@ Nothing has been submitted, posted or published by the build. Every item below i
 - [ ] Deploy (one long-lived Node server is safest: rooms are in memory; see README "Deployment note"). Set `FIBER_MODE`, `NEXT_PUBLIC_APP_URL`, and the `FIBER_*` variables if you run live nodes.
 - [ ] Open the deployed URL on a phone and a laptop, run the 60-second script in `JUDGES.md`, and check the mode badge.
 - [x] Hosted URL filled in: https://auxduel.onrender.com (README.md, JUDGES.md, LAUNCH_THREAD.md).
-- [ ] After recording, fill in the last placeholder, `<video-url>` (README.md, JUDGES.md, LAUNCH_THREAD.md).
+- [x] Demo video linked: https://youtu.be/_AsYeDwAeqQ (README.md, JUDGES.md, LAUNCH_THREAD.md).
 - [ ] Read the README intro and market section once more and change anything that doesn't sound like you (the organisers said unedited AI text scores low). Market size is stated as scope, without figures; add numbers only from sources you checked.
 - [ ] Run the real-user test and fill in `docs/user-testing-log.md` with real data only. If there's no time, leave it marked "not run yet". Don't fake it.
 - [ ] Record the video (`docs/video-script.md`).
