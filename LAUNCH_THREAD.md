@@ -37,8 +37,8 @@ We tested it with real people: [N] players, [N] rounds, [N] votes, [N] settled, 
 Why only payment channels? A room makes dozens of tiny locks and refunds every 30 seconds. On a base-layer chain each one is a transaction with fees and waits. Card holds take days to release. Hold invoices make "back a song for cents, get it back instantly if you lose" work.
 
 **7/7**
-Built for the Nervos "Show Me the Use Case: Fiber Network Product Hackathon" by <team-name>.
+Built for the Nervos "Show Me the Use Case: Fiber Network Product Hackathon" by team AuxDuel (@IQoseem16747).
 
-Demo: <hosted-url> · Video: <video-url> · Code: https://github.com/<your-github-username>/auxduel
+Demo: <hosted-url> · Video: <video-url> · Code: https://github.com/IQoseem/auxduel
 
 [Tag the organisers' public account only after confirming the exact handle.]

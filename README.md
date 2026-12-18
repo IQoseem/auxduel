@@ -5,18 +5,19 @@
 - **Track:** Show Me the Use Case: Fiber Network Product Hackathon
 - **Pitch:** Two songs. Pick one. Back it with a tap. The crowd's favourite plays next, and if your song loses, your money comes straight back.
 
-**Try it:** `<hosted-url>` · **Video:** `<video-url>` · **Judges start here:** [JUDGES.md](JUDGES.md) · **Team:** `<team-name>`
+**Try it:** `<hosted-url>` · **Video:** `<video-url>` · **Repo:** https://github.com/IQoseem/auxduel · **For judges:** [JUDGES.md](JUDGES.md)
 
-> **Mode, stated plainly:** the hosted demo runs the labelled **Sandbox — simulated Fiber node (fnn v0.10.1 schema)**. It uses real SHA-256 and the real fnn invoice states, but no real Fiber node and no real CKB. Every screen shows a mode badge, and nothing in sandbox is ever labelled live. Set `FIBER_RPC_URL` to run the same app against a real fnn v0.10.1 node on the CKB Pudge testnet (see [Live mode](#live-mode-ckb-pudge-testnet)). See [What is live and what is simulated](#what-is-live-and-what-is-simulated).
+At most parties one person holds the aux and everyone else complains about it. AuxDuel lets the room decide instead. The DJ puts up two songs, people back the one they want from their phones, and after 30 seconds the side with more behind it wins and that song plays. If you backed the losing song, you get your money back straight away. Only the winning side pays, and that money goes to the DJ.
 
-<!-- Owner: rewrite the problem, story and market sections in your own words before submitting.
-     The organisers said unedited AI-written text scores low. -->
+Every vote is a Fiber hold invoice. The money is locked while the round runs, then settled or cancelled when the timer hits zero, and a cancelled vote is refunded in full with no fee.
+
+> **Sandbox or live:** the hosted demo runs a simulated Fiber node, labelled **Sandbox — simulated Fiber node (fnn v0.10.1 schema)** on every screen. The hashes and invoice states are real, but there's no real node behind it and no real CKB moves. Set `FIBER_RPC_URL` to point the same app at a real fnn v0.10.1 node on the CKB Pudge testnet ([Live mode](#live-mode-ckb-pudge-testnet)). Full breakdown: [What is live and what is simulated](#what-is-live-and-what-is-simulated).
 
 ## The problem
 
-It's 11 PM at a house party in Lagos. Someone grabs the aux cord and puts on a song nobody asked for, and the argument starts. The same fight happens in bars, lounges, campus events and owambe parties: whoever holds the phone or the DJ booth decides, and everyone else complains. Paid song-request and jukebox apps don't fix it either. You pay even if the room hates your pick or the DJ skips it.
+It's 11 PM at a house party in Lagos. Someone takes the aux, plays a song nobody asked for, and the arguing starts. Bars, lounges, campus events and owambe parties all have the same fight: whoever holds the phone or the DJ booth picks for everyone. Paid song-request and jukebox apps don't solve it, because you still pay when the room hates your pick or the DJ skips it.
 
-AuxDuel turns that fight into a 30-second duel the whole room votes on with their phones. Two songs face off. Everyone taps to back one with a tiny amount. The crowd's favourite plays next. Anyone who backed the losing song gets every bit of their money back instantly, and the DJ or host earns from the winning side.
+AuxDuel gives the room a quick, fair way to choose, and nobody pays for a song that didn't win.
 
 ## How it works
 
@@ -195,11 +196,9 @@ Rooms live in memory in one server process. On serverless hosting (e.g. Vercel),
 
 ## Target market and go-to-market
 
-<!-- Owner: replace every [bracketed] item with numbers from sources you actually checked. Do not invent figures. -->
-
 - **Problem:** at parties, bars and events, control of the music causes friction, and paid song-request or jukebox systems charge even when the song is skipped or nobody wanted it.
 - **Audience:** bars and lounges, clubs, house parties, campus and student events, weddings and owambe parties, mobile and livestream DJs. First city: Lagos.
-- **Market size (estimate, to be sourced):** [number of bars, lounges and clubs in the first target cities, with source], [number of working event DJs, with source], [number of campus events per term, with source]. Realistic reach in 2–3 years: [share you can defend]. These are placeholders until we fill them with checked sources.
+- **Market size:** we haven't measured this with data we trust yet, so we don't quote numbers. The scope is clear, though. A customer is any venue or DJ that already has a screen, speakers and a crowd with phones: bars, lounges, clubs, campus events, house parties and owambe parties, starting in Lagos. Each one runs a room as a single host, and everyone at their events can vote. The first goal is small and testable: a few DJs and venues in one city using AuxDuel at real events and choosing to come back to it.
 - **Product-market fit evidence:** the real-user test in [`docs/user-testing-log.md`](docs/user-testing-log.md). **Not run yet.**
 - **Monetisation:** the host keeps the winning side's micro-payments as a music-control fee; venue subscriptions for branded rooms and analytics; sponsored duels where an artist or label puts a track in the duel.
 - **Acquisition:** DJs and venue owners first (they host the screen and the QR), guests join by scanning with no install, campus event ambassadors, and short clips on X, TikTok and Instagram of the refund moment.
@@ -220,8 +219,8 @@ See [`docs/user-testing-log.md`](docs/user-testing-log.md). **Not run yet.** It 
 
 ## Team
 
-- **Team:** `<team-name>`
-- **Members:** `<team-members>`
-- **Repo:** `https://github.com/<your-github-username>/auxduel`
+- **Team:** AuxDuel
+- **Members:** IQoseem (@IQoseem16747)
+- **Repo:** https://github.com/IQoseem/auxduel
 
 Music: suggested songs are embedded through YouTube's own player and are not bundled here. The two fallback loops in `public/audio/` are original, generated by `scripts/make-fallback-audio.ts`.

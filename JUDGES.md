@@ -5,7 +5,7 @@
 - **Track:** Show Me the Use Case: Fiber Network Product Hackathon
 - **Pitch:** Two songs. Pick one. Back it with a tap. The crowd's favourite plays next, and if your song loses, your money comes straight back.
 
-**Hosted app:** `<hosted-url>` · **Video:** `<video-url>` · **Repo:** `https://github.com/<your-github-username>/auxduel` (or: code shared privately with judges)
+**Hosted app:** `<hosted-url>` · **Video:** `<video-url>` · **Repo:** https://github.com/IQoseem/auxduel
 
 > The hosted app runs the labelled **Sandbox — simulated Fiber node (fnn v0.10.1 schema)**: real SHA-256 preimages and hashes, the real invoice states and fnn's error messages, but no real node and no real CKB. The mode badge is on every screen. See [What is live and what is simulated](#what-is-live-and-what-is-simulated).
 
@@ -67,6 +67,6 @@ Full table: [README](README.md#what-is-live-and-what-is-simulated).
 
 - Hosted app: `<hosted-url>`
 - Video: `<video-url>`
-- Repo: `https://github.com/<your-github-username>/auxduel` (or private share with judges)
-- Team: `<team-name>`: `<team-members>`
+- Repo: https://github.com/IQoseem/auxduel
+- Team AuxDuel: IQoseem (@IQoseem16747)
 - Launch thread draft (not posted): [LAUNCH_THREAD.md](LAUNCH_THREAD.md)
